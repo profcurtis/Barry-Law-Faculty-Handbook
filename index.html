@@ -417,6 +417,22 @@ a.mcard:active,.itile:active,.lrows a:active,.qrows a:active{transform:scale(.98
 .upcard.mine .ud{background:var(--gold);color:#3b2a00}
 .upcard:active{transform:scale(.98)}
 .nowcard .now small{display:none}
+/* who to contact (home) */
+.ccards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:700px){.ccards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ccard{display:flex;flex-direction:column;gap:2px;padding:14px 14px 12px;border-radius:var(--r);background:var(--card);box-shadow:var(--shadow)}
+.ccard b{font-size:16px;line-height:1.25}
+.ccard small{font-size:13px;line-height:1.3;color:var(--soft)}
+.cacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.cact{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:999px;background:var(--tint);color:var(--brand);font-weight:800;font-size:14px;text-decoration:none}
+.cact svg{width:17px;height:17px}
+.cact:active{transform:scale(.96)}
+/* rule-of-the-day banner on Search */
+.rodban{display:flex;flex-direction:column;gap:4px;margin:4px 0 18px;padding:16px 18px;border-radius:var(--r);background:linear-gradient(150deg,var(--field),light-dark(#0d2a52,#08111f));color:#fff;text-decoration:none;box-shadow:var(--shadow)}
+.rodban .k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.rodban b{font:650 20px/1.25 Newsreader,Georgia,serif}
+.rodban .go{font-weight:800;font-size:14px;color:#cfe0f5}
+.rodban:active{transform:scale(.98)}
 /* sleek:end */
 
 [hidden]{display:none!important}
@@ -899,6 +915,34 @@ q("Exam Preparation and Submission","All faculty must complete and submit the Fi
 q("Exam Preparation and Submission","Each faculty member is responsible for uploading their own exam(s) to ExamSoft at least seven (7) calendar days prior to the first day of the exam period as stated on the Academic Calendar. Faculty members who need assistance to upload their exam(s) to ExamSoft must submit a properly formatted final exam file to their faculty assistant at least fourteen (14) calendar days before the deadline for submission of the exam to ExamSoft. There will be training offered to all faculty on how to upload exams to ExamSoft.")+
 q("Exam Preparation and Submission","In preparing exams, please be mindful that: Exams are reviewed by students; therefore, faculty should not reuse or recycle the same exam questions in multiple successive terms. Exam instructions should be clear, indicate the value of each question, and recommend the amount of time students should devote to answering each question. Be sure to proofread your exam for typos and consistency. The exam must be of “suitable length and complexity” so that students are fairly tested on their knowledge and on their ability to analyze and communicate that knowledge."));
 
+add("exams","exam-review","Exam review","Students review finals in a 14-day window, and you must also review exams with them before the next term ends.",
+`<p><b>Students’ own review</b> (run by the faculty assistants):</p>
+<div class="scroll"><table><thead><tr><th>Exams from</th><th>Review window</th></tr></thead><tbody>
+<tr><td>Fall 2026</td><td class="n">Wed, Jan. 20 – Tue, Feb. 2, 2027<br><span class="note">3rd Wednesday of January, 14 calendar days</span></td></tr>
+<tr><td>Spring and Summer 2027</td><td class="n">Wed, Sep. 8 – Tue, Sep. 21, 2027<br><span class="note">2nd Wednesday of September, 14 calendar days</span></td></tr></tbody></table></div>
+<ul><li>Students book at least 48 hours ahead with their name, exam ID number, professor, course and section, and leave phones and belongings outside.</li>
+<li>Bar Essay Writing, APEX, Florida MCQ and Bar Survey reviews are booked with <b>CLASP</b>.</li>
+<li>Anyone who has transferred, withdrawn or been dismissed is no longer a student and can’t review.</li></ul>
+<p><b>Your review with students</b> (before or after their own review):</p>
+<ul><li><b>Fall exams:</b> before the end of the next Spring semester.</li><li><b>Spring and Summer exams:</b> before the end of the next Fall semester.</li>
+<li>Midterms and other in-semester assessments: arrange the review with students yourself. Support staff don’t help with those.</li></ul>`,
+q("Exam Review Policy","Students may review their graded examinations. Student review of exams administered in the Spring and Summer semesters will begin on the second Wednesday in September and will run for fourteen (14) calendar days. Student review of exams administered in the Fall semester will begin on the third Wednesday in January and will run for fourteen (14) calendar days.")+
+q("Exam Review Policy","Reviews conducted by the Faculty Administrative Assistants must be scheduled by students at least 48 hours in advance, and the student must provide their name, examination identification number, professor, course title, and section. Students must arrive on time and must leave personal belongings, including phones, outside the review. Reviews of the Bar Essay Writing, APEX, Florida MCQ, and Bar Survey examinations must be scheduled directly with the CLASP Department.<br>Individuals who have transferred, withdrawn, or been dismissed are no longer students and may not review examinations.")+
+q("Exam Review Policy","Faculty are expected to conduct post exam reviews with students, whether before or after the independent review described above. Exams administered in the Fall must be reviewed with students before the end of the next Spring semester. Exams administered in the Spring and Summer must be reviewed with students before the end of the next Fall semester.<br>Note: Faculty must arrange reviews of midterms and other assessments given during the regular semester directly with their students. Due to other responsibilities, faculty support staff are not available to assist with student review of assessments other than final exams."));
+
+add("exams","grading","Grading and submitting grades","Grades go into Colleague through Canvas by midnight, 15 calendar days after exams end.",
+`<div class="warnbox"><b>2026–2027 grade deadlines (by midnight):</b> Fall, Mon. Jan. 4, 2027 · Spring, Mon. May 24, 2027 · Summer, Mon. Aug. 9, 2027</div>
+<ul><li>The deadline is <b>15 calendar days after the last day of the exam period</b>, moved to the next business day if it lands on a weekend or holiday.</li>
+<li>Submit final grades to <b>Colleague directly through Canvas</b>, before midnight. Training runs in Fall 2026, and written instructions are on the Faculty Resources page on Canvas.</li>
+<li>Most exams are <b>graded anonymously</b>. A student who identifies themselves on an exam violates the Honor Code.</li>
+<li>Counting participation or presentations? It must be announced in your syllabus.</li>
+<li>Check your grades against the faculty’s <b>grading distributions</b> (in the Student Handbook’s Academic Rules) and the rules on deviations before you submit.</li></ul>
+<p><b>Late grades hold up</b> financial aid, bar certifications, degree certifications, transcripts, class rank, academic standing decisions and students’ job searches. Missing the deadline <b>may be neglect of duty</b> and can lead to discipline.</p>`,
+q("Grading and Submission of Grades","Most exams are graded on an anonymous basis. It is an Honor Code violation for a student to identify themselves in any way on the exam. If the professor chooses to include class participation, class presentations, etc., in grading, the practice must be announced in the course syllabus.")+
+q("Grading and Submission of Grades","Final course grades must be submitted by the grading deadline listed on the academic calendar for each term. For all courses, the grading deadline will be fifteen (15) calendar days from the last day of the exam period, unless it falls on a weekend or holiday, in which case it moves to the next business day.<br>Final course grades must be submitted to Colleague by the faculty member directly through Canvas before midnight on the grading deadline. In the Fall 2026 semester, there will be faculty training on how to submit final grades to Colleague. Written instructions will also be posted to the Faculty Resources page on Canvas.")+
+q("Grading and Submission of Grades","Failure to meet the grading submission deadlines set forth on the Academic Calendar has serious and negative implications for other important processes that cannot progress, including financial aid, certification of graduates to bar examining authorities, degree certifications for graduating students, preparation of transcripts, determination of class ranks or good standing for purposes of academic dismissal, probation, or academic supervision, and student job searches. Failure to submit grades by the deadline may constitute neglect of duty and may result in disciplinary action.")+
+q("Grading and Submission of Grades","The faculty has adopted grading distributions for both required and elective courses, which are in the Academic Rules section of the Student Handbook. Prior to assigning and submitting course grades, faculty should carefully review those distributions and related requirements for deviations."));
+
 add("exams","guide-create","Exam guide 1: Creating your exam in ExamSoft","Write it in Word, import it, build and preview the exam, then email the Registrar 10 days before exams.",
 `<div class="warnbox"><b>Deadline:</b> exam built and previewed, and the Registrar emailed, at least <b>10 calendar days before the first day of exams</b>. Spring 2027: <b>Fri, Apr. 16</b> · Summer 2027: <b>Fri, Jul. 9</b>.</div>
 <p>Staff load your course and roster into ExamSoft, assign exam numbers, post the exam for students and enter accommodation time. You do the rest:</p>
@@ -965,34 +1009,6 @@ I have previewed the exam in Examplify and approve it for posting.
 q("Faculty Guide: Exams and Grading, Part 1","The chart below lists the six phases of the exam and grading process and the faculty tasks for each phase. Law school staff will load all courses and course rosters into ExamSoft, assign student exam numbers, post exams for download by students, and enter time accommodations for students with disabilities.<br>Phase One: Create, format, and save exam file (any time before the exam submission deadline). Phase Two: Import exam questions into ExamSoft (once your course appears in ExamSoft). Phase Three: Create the exam in ExamSoft and preview it; notify the Registrar that the exam is ready (at least 10 calendar days before the first day of exams). Phase Four: Grade the essays; correct any flawed multiple-choice questions (after the exam). Phase Five: Send scores to Canvas (when exam grading is complete). Phase Six: Submit final grades (before grading deadline, academic calendar).")+
 q("Faculty Guide, Part 1, Step 4: Notify the Registrar","The Registrar’s office posts your exam for students. They need your written approval to post by email at least 10 days before the first day of exams.<br>Review the exam carefully before sending. Once students download it, correcting a mistake requires the exam to be removed, copied, and posted again.<br>After you send it: the Registrar posts the exam and sets the download dates. Once posted, the exam can no longer be edited. It will appear under your course on the Assessments page in ExamSoft."));
 
-add("exams","exam-review","Exam review","Students review finals in a 14-day window, and you must also review exams with them before the next term ends.",
-`<p><b>Students’ own review</b> (run by the faculty assistants):</p>
-<div class="scroll"><table><thead><tr><th>Exams from</th><th>Review window</th></tr></thead><tbody>
-<tr><td>Fall 2026</td><td class="n">Wed, Jan. 20 – Tue, Feb. 2, 2027<br><span class="note">3rd Wednesday of January, 14 calendar days</span></td></tr>
-<tr><td>Spring and Summer 2027</td><td class="n">Wed, Sep. 8 – Tue, Sep. 21, 2027<br><span class="note">2nd Wednesday of September, 14 calendar days</span></td></tr></tbody></table></div>
-<ul><li>Students book at least 48 hours ahead with their name, exam ID number, professor, course and section, and leave phones and belongings outside.</li>
-<li>Bar Essay Writing, APEX, Florida MCQ and Bar Survey reviews are booked with <b>CLASP</b>.</li>
-<li>Anyone who has transferred, withdrawn or been dismissed is no longer a student and can’t review.</li></ul>
-<p><b>Your review with students</b> (before or after their own review):</p>
-<ul><li><b>Fall exams:</b> before the end of the next Spring semester.</li><li><b>Spring and Summer exams:</b> before the end of the next Fall semester.</li>
-<li>Midterms and other in-semester assessments: arrange the review with students yourself. Support staff don’t help with those.</li></ul>`,
-q("Exam Review Policy","Students may review their graded examinations. Student review of exams administered in the Spring and Summer semesters will begin on the second Wednesday in September and will run for fourteen (14) calendar days. Student review of exams administered in the Fall semester will begin on the third Wednesday in January and will run for fourteen (14) calendar days.")+
-q("Exam Review Policy","Reviews conducted by the Faculty Administrative Assistants must be scheduled by students at least 48 hours in advance, and the student must provide their name, examination identification number, professor, course title, and section. Students must arrive on time and must leave personal belongings, including phones, outside the review. Reviews of the Bar Essay Writing, APEX, Florida MCQ, and Bar Survey examinations must be scheduled directly with the CLASP Department.<br>Individuals who have transferred, withdrawn, or been dismissed are no longer students and may not review examinations.")+
-q("Exam Review Policy","Faculty are expected to conduct post exam reviews with students, whether before or after the independent review described above. Exams administered in the Fall must be reviewed with students before the end of the next Spring semester. Exams administered in the Spring and Summer must be reviewed with students before the end of the next Fall semester.<br>Note: Faculty must arrange reviews of midterms and other assessments given during the regular semester directly with their students. Due to other responsibilities, faculty support staff are not available to assist with student review of assessments other than final exams."));
-
-add("exams","grading","Grading and submitting grades","Grades go into Colleague through Canvas by midnight, 15 calendar days after exams end.",
-`<div class="warnbox"><b>2026–2027 grade deadlines (by midnight):</b> Fall, Mon. Jan. 4, 2027 · Spring, Mon. May 24, 2027 · Summer, Mon. Aug. 9, 2027</div>
-<ul><li>The deadline is <b>15 calendar days after the last day of the exam period</b>, moved to the next business day if it lands on a weekend or holiday.</li>
-<li>Submit final grades to <b>Colleague directly through Canvas</b>, before midnight. Training runs in Fall 2026, and written instructions are on the Faculty Resources page on Canvas.</li>
-<li>Most exams are <b>graded anonymously</b>. A student who identifies themselves on an exam violates the Honor Code.</li>
-<li>Counting participation or presentations? It must be announced in your syllabus.</li>
-<li>Check your grades against the faculty’s <b>grading distributions</b> (in the Student Handbook’s Academic Rules) and the rules on deviations before you submit.</li></ul>
-<p><b>Late grades hold up</b> financial aid, bar certifications, degree certifications, transcripts, class rank, academic standing decisions and students’ job searches. Missing the deadline <b>may be neglect of duty</b> and can lead to discipline.</p>`,
-q("Grading and Submission of Grades","Most exams are graded on an anonymous basis. It is an Honor Code violation for a student to identify themselves in any way on the exam. If the professor chooses to include class participation, class presentations, etc., in grading, the practice must be announced in the course syllabus.")+
-q("Grading and Submission of Grades","Final course grades must be submitted by the grading deadline listed on the academic calendar for each term. For all courses, the grading deadline will be fifteen (15) calendar days from the last day of the exam period, unless it falls on a weekend or holiday, in which case it moves to the next business day.<br>Final course grades must be submitted to Colleague by the faculty member directly through Canvas before midnight on the grading deadline. In the Fall 2026 semester, there will be faculty training on how to submit final grades to Colleague. Written instructions will also be posted to the Faculty Resources page on Canvas.")+
-q("Grading and Submission of Grades","Failure to meet the grading submission deadlines set forth on the Academic Calendar has serious and negative implications for other important processes that cannot progress, including financial aid, certification of graduates to bar examining authorities, degree certifications for graduating students, preparation of transcripts, determination of class ranks or good standing for purposes of academic dismissal, probation, or academic supervision, and student job searches. Failure to submit grades by the deadline may constitute neglect of duty and may result in disciplinary action.")+
-q("Grading and Submission of Grades","The faculty has adopted grading distributions for both required and elective courses, which are in the Academic Rules section of the Student Handbook. Prior to assigning and submitting course grades, faculty should carefully review those distributions and related requirements for deviations."));
-
 add("exams","guide-grade","Exam guide 2: Grading in ExamSoft and sending scores to Canvas","Grade essays anonymously, fix flawed multiple-choice questions, then push scores to a hidden Canvas column.",
 `<div class="warnbox">Essays are graded <b>anonymously</b>, by exam number. If a student’s name appears on any grading screen, <b>stop</b> and email <a href="mailto:lawhelp@barry.edu">lawhelp@barry.edu</a>.</div>
 <h3 class="gh">1. Grade the essays</h3>
@@ -1026,6 +1042,7 @@ add("exams","guide-colleague","Exam guide 3: Submitting final grades to Colleagu
 <div class="gck"><b>Checklist</b><ul><li>Grades calculated under the Grading Rules (Academic Rules, Section Five)</li><li>Every grade converted to a letter</li><li>Grade Passback opened, FINAL tab selected</li><li>A letter grade for every student</li><li>Last Attended Date for every F</li><li>Submitted (not just saved) before the deadline</li><li>Submitted Grade column filled in for everyone</li></ul></div>
 <div class="btns" style="margin-top:10px"><a class="btn sm ghost" href="#t-grading">Grading deadlines and rules</a></div>`,
 q("Faculty Guide, Part 3: Submitting Final Grades to Colleague","Colleague is the university’s official record of grades. You are responsible for calculating final course grades using the Barry Law Grading Rules (Section Five of the Academic Rules) and submitting them by the grade deadline. Colleague accepts letter grades only.<br>The recommended method is the Colleague Grade Passback tool in Canvas. (Grades can also be entered one at a time in Self-Service, but that method sends them immediately, without a chance to review.)<br>For any grade of F, also enter the student’s Last Attended Date. This is required.<br>Click Save to keep your work without sending it or click Submit to send the grades to Colleague. Submitted grades become visible to students only after approval by the academic dean."));
+
 
 
 /* ---------- STUDENTS ---------- */
