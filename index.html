@@ -470,6 +470,12 @@ img{max-width:100%}
 .mcard.flat .minirows a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;text-decoration:none;color:var(--ink);font-weight:650}
 .mcard.flat .minirows{display:grid;gap:8px}
 .mcard.flat .minirows svg{width:16px;height:16px;flex:none;color:var(--soft)}
+/* policy-of-the-day banner on Search */
+.rodban{display:flex;flex-direction:column;gap:4px;margin:4px 0 18px;padding:16px 18px;border-radius:var(--r);background:linear-gradient(150deg,var(--field),light-dark(#0d2a52,#08111f));color:#fff;text-decoration:none;box-shadow:var(--shadow)}
+.rodban .k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.rodban b{font:650 20px/1.25 Newsreader,Georgia,serif}
+.rodban .go{font-weight:800;font-size:14px;color:#cfe0f5}
+.rodban:active{transform:scale(.98)}
 /* exam & grading guide (2026-12-14) */
 .gh{font-size:22px;margin:26px 0 8px}
 figure.shot{margin:10px 0 16px}
@@ -549,7 +555,7 @@ pre.tmpl{white-space:pre-wrap;overflow-wrap:anywhere;font:13.5px/1.5 ui-monospac
     <label for="q" style="font-weight:700;display:block;margin-bottom:6px">Search every policy and the official wording</label>
     <div class="sb"><input id="q" type="search" placeholder="Try “grades”, “ExamSoft”, “office hours”" autocomplete="off" enterkeyhint="search"><button id="clear" type="button">Clear</button></div>
    </div>
-   <div id="srStart"><p class="note">Popular searches</p><div class="chips"><button type="button" data-q="grades">grades due</button><button type="button" data-q="ExamSoft">ExamSoft</button><button type="button" data-q="syllabus">syllabus</button><button type="button" data-q="make-up">make-up classes</button><button type="button" data-q="office hours">office hours</button><button type="button" data-q="FERPA">FERPA</button><button type="button" data-q="Spend Authorization">Spend Authorization</button><button type="button" data-q="Canvas">Canvas</button><button type="button" data-q="adjunct">adjunct</button><button type="button" data-q="attendance">attendance</button><button type="button" data-q="ULW">ULW course</button></div><h2 class="qh">Common questions</h2><div class="qrows" id="faq"></div></div>
+   <div id="srStart"><a class="rodban" id="rodBan" href="#"></a><p class="note">Popular searches</p><div class="chips"><button type="button" data-q="grades">grades due</button><button type="button" data-q="ExamSoft">ExamSoft</button><button type="button" data-q="syllabus">syllabus</button><button type="button" data-q="make-up">make-up classes</button><button type="button" data-q="office hours">office hours</button><button type="button" data-q="FERPA">FERPA</button><button type="button" data-q="Spend Authorization">Spend Authorization</button><button type="button" data-q="Canvas">Canvas</button><button type="button" data-q="adjunct">adjunct</button><button type="button" data-q="attendance">attendance</button><button type="button" data-q="ULW">ULW course</button></div><h2 class="qh">Common questions</h2><div class="qrows" id="faq"></div></div>
    <span id="count" class="note"></span>
    <div class="rows" id="results"></div>
    <div class="empty" id="srEmpty" hidden>Nothing matches that search. Try a shorter word, like “exam” or “Canvas”.</div>
@@ -1820,14 +1826,14 @@ const seasonCard=()=>{const t=curTerm(),p=P()||{};const ex=D(t.ex),due=D(t.due),
 const renderUp=()=>{const L=upcoming(false).slice(0,8);$('upBand').hidden=!L.length;
  $('homeUp').innerHTML=L.map(x=>{const n=daysTo(x.s),on=x.s<=today,wd=x.s.toLocaleDateString('en-US',{weekday:'short'}),mo=x.s.toLocaleDateString('en-US',{month:'short'});
   return `<a class="upcard${on?' on':''}${x.mine?' mine':''}" href="#${x.mine?'x-dates':'t-'+(x.topic||'calendar')}"><span class="ud"><small>${on?'Now':wd}</small><b>${on?'●':x.s.getDate()}</b><small>${on?'':mo}</small></span><span class="un">${esc(x.n)}</span><span class="uw">${on?'through '+dFmt(x.e):inDays(n)}</span></a>`}).join('')};
-const renderHome=()=>{renderUp();const p=P(),rod=T[Math.floor(today.getTime()/DAY)%T.length],t=curTerm();let h='<div class="mine">';
+{const rod=T[Math.floor(today.getTime()/DAY)%T.length],b=$('rodBan');b.href='#t-'+rod.id;b.innerHTML=`<span class="k">Policy of the day</span><b>${rod.t}</b><span class="go">Read it ›</span>`}
+const renderHome=()=>{renderUp();const p=P(),t=curTerm();let h='<div class="mine">';
  h+=seasonCard();
- h+=p?`<a class="mcard" href="#x-term"><div class="ringrow">${ring(termProg(t.k))}<div><span class="k">${t.n}</span><h3>Term checklist</h3><span class="go">Update ›</span></div></div></a>`
-  :`<a class="mcard setup" href="#setup"><span class="k">Make it yours</span><h3>Your deadlines and a checklist for each term</h3><span class="go">Set up in 20 seconds ›</span></a>`;
- h+=`<a class="mcard" href="#t-${rod.id}"><span class="k">Policy of the day</span><h3>${rod.t}</h3><span class="go">Read it ›</span></a>`;
- if(isAdj())h+=`<div class="mcard flat"><span class="k">For adjuncts</span><div class="minirows">${topicLinks(['adj-welcome','adj-office','adj-ulwr'])}</div></div>`;
  const pick=ME.saved.length?['Saved',ME.saved.slice(0,4)]:ME.recent.length?['Pick up where you left off',ME.recent.slice(0,3)]:null;
  if(pick)h+=`<div class="mcard flat"><span class="k">${pick[0]}</span><div class="minirows">${topicLinks(pick[1])}</div></div>`;
+ h+=p?`<a class="mcard" href="#x-term"><div class="ringrow">${ring(termProg(t.k))}<div><span class="k">${t.n}</span><h3>Term checklist</h3><span class="go">Update ›</span></div></div></a>`
+  :`<a class="mcard setup" href="#setup"><span class="k">Make it yours</span><h3>Your deadlines and a checklist for each term</h3><span class="go">Set up in 20 seconds ›</span></a>`;
+ if(isAdj())h+=`<div class="mcard flat"><span class="k">For adjuncts</span><div class="minirows">${topicLinks(['adj-welcome','adj-office','adj-ulwr'])}</div></div>`;
  $('homeMine').innerHTML=h+'</div>'};
 const renderMe=()=>{const p=P(),t=curTerm();let h=`<h1 class="tt">Me</h1>`;
  h+=p?`<div class="mine"><div class="mcard"><span class="k">My profile</span><h3>${esc(label(ROLE,p.role))}</h3><span>${esc(label(UPL,p.upload))}${p.ulwr==='y'?' · Teaches ULW writing':''}${p.nc==='y'?' · Supervises non-classroom credit':''}</span><div class="btns"><a class="btn sm ghost" href="#setup">Edit</a><a class="btn sm ghost" href="#x-dates">My deadlines</a></div></div>
