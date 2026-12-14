@@ -1,6 +1,6 @@
 // Barry Law Interactive Faculty Handbook: offline support.
 // When you change index.html, bump VERSION so faculty get the update.
-const VERSION = 'faculty-handbook-2026-27-v1';
+const VERSION = 'faculty-handbook-2026-27-v4';
 // Only this app's own old caches are cleared, so it can share a web address with the student handbook.
 const PREFIX = 'faculty-handbook-';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-64.png'];
@@ -17,6 +17,17 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  // Announcements: always ask the network for the newest copy; use the saved one offline.
+  if (url.origin === location.origin && url.pathname.endsWith('/announcements.json')) {
+    e.respondWith(fetch(req).then(res => {
+      const copy = res.clone();
+      if (res.ok) caches.open(VERSION).then(c => c.put('announcements.json', copy));
+      return res;
+    }).catch(() => caches.match('announcements.json')));
+    return;
+  }
+  // The push-notification worker's files are left to the browser.
+  if (url.origin === location.origin && url.pathname.includes('/push/onesignal/')) return;
   // Pages: try the network first so updates show up, fall back to the saved copy offline.
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(res => {

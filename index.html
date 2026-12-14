@@ -285,6 +285,139 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .confirm{border:1px solid #c0392b;border-radius:12px;padding:12px;display:grid;gap:8px}
 .swipehint{text-align:center;font-size:13px;color:var(--soft);margin-top:10px}
 @media(min-width:900px){.swipehint{display:none}}
+/* sleek:start (2026-12-14 redesign: fewer, larger tap targets; less text) */
+:root{--r:20px;--shadow:0 1px 2px rgba(8,18,36,.06),0 8px 24px -12px rgba(8,18,36,.18);--card:light-dark(#ffffff,#121a26);--soft2:light-dark(#f1f4f9,#0e1520)}
+body{background:var(--soft2);-webkit-tap-highlight-color:transparent}
+.band{padding-block:clamp(14px,2.4vw,28px)}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:12px}
+.sec-h{margin-bottom:2px}
+.sec-h h2{margin-bottom:12px}
+.sec-h a{text-decoration:none;font-size:14.5px}
+.tt{font-size:clamp(32px,5vw,44px);letter-spacing:-.02em}
+.sub{margin:-2px 0 18px;color:var(--soft);font-size:15px}
+/* app bar: blends into the hero */
+.appbar{border-bottom:0;background:var(--field)}
+/* hero */
+.hero{background:radial-gradient(120% 120% at 100% 0%,light-dark(#2a66b0,#1d3a66) 0%,transparent 55%),linear-gradient(165deg,var(--field),light-dark(#0b2347,#08111f));border-radius:0 0 30px 30px;padding-top:clamp(8px,2vw,28px);padding-bottom:22px;box-shadow:0 10px 30px -18px rgba(6,20,48,.7)}
+.hero .wrap{max-width:760px}
+#v-home .band:not(.hero)>.wrap{max-width:1000px}
+.eyebrow{margin:0 0 4px;font:800 12.5px "Public Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:light-dark(#bcd3f2,#9fbde6)}
+.hero h1{font-size:clamp(36px,9vw,56px);letter-spacing:-.02em;margin-bottom:18px}
+.hero .fakesearch{min-height:58px;border-radius:18px;border:0;font-size:17px;padding:0 18px;box-shadow:0 10px 24px -12px rgba(0,0,0,.45);background:#fff}
+.hero .fakesearch svg{width:22px;height:22px}
+.hero .hint{margin:0}
+.hero .iosbtn{margin-top:12px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;font-size:14px;min-height:40px;padding:8px 16px}
+.nowcard{display:block;margin-top:14px;padding:16px 18px 14px;border-radius:var(--r);background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);color:#fff;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.nowcard:active{background:rgba(255,255,255,.18)}
+.nowcard .now{font-size:clamp(22px,5.6vw,28px);line-height:1.15;color:#fff}
+.nowcard .now small{margin-top:6px;font-size:14.5px;line-height:1.35;color:light-dark(#cfe0f5,#b5cbe6);font-weight:600}
+.nowcard .track{height:8px;margin:16px 0 12px;border-radius:99px;background:rgba(255,255,255,.14)}
+.nowcard .seg{top:0;height:8px;border-radius:0;font-size:0;padding:0}
+.nowcard .seg.cls{background:rgba(255,255,255,.55)}
+.nowcard .seg.rd{background:rgba(255,255,255,.32)}
+.nowcard .seg.ex{background:var(--gold)}
+.nowcard .seg.br{background:none}
+.nowcard .mo{display:none}
+.nowcard .today{top:-5px;bottom:auto;height:18px;width:4px;background:#fff;box-shadow:0 0 0 3px rgba(0,0,0,.18)}
+.nowcard .today span{display:none}
+.nowgo{display:block;font-weight:800;font-size:14.5px;color:var(--gold)}
+/* personal cards */
+#homeMineBand{padding-top:18px;padding-bottom:4px}
+#homeMine:empty{display:none}
+.mine{grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:12px}
+.mcard{border:0;border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);padding:18px 20px;gap:6px;text-decoration:none;color:var(--ink)}
+a.mcard:active,.itile:active,.lrows a:active,.qrows a:active{transform:scale(.98)}
+.mcard h3{font-size:22px;line-height:1.2}
+.mcard .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.mcard .meta{font-size:14.5px;color:var(--soft)}
+.mcard .go{margin-top:4px;font-weight:800;font-size:14.5px;color:var(--brand)}
+.mcard.hot{background:linear-gradient(150deg,var(--field),light-dark(#0d2a52,#08111f));border:0}
+.mcard.hot .meta{color:#c5d6ee}
+.mcard.hot .go{color:var(--gold)}
+.mcard.setup{background:linear-gradient(150deg,light-dark(#fff4d1,#2e2610),light-dark(#ffe9a8,#3a2f10))}
+.mcard.setup .k{color:light-dark(#8a6400,#f1c84b)}
+.mcard.flat .minirows a{border:0;background:var(--soft2);border-radius:12px;min-height:48px}
+.ringrow{gap:16px}
+/* icon tiles: Explore, Browse, Tools */
+.itiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:700px){.itiles{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}}
+.itile{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:128px;padding:16px 16px 18px;border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);color:var(--ink);text-decoration:none;transition:transform .12s ease,box-shadow .12s ease}
+.itile:hover{box-shadow:0 1px 2px rgba(8,18,36,.06),0 14px 30px -14px rgba(8,18,36,.3)}
+.itile b{font:700 16.5px/1.25 "Public Sans",system-ui,sans-serif;letter-spacing:-.005em}
+.ic{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#fff;background:var(--icbg,var(--brand))}
+.ic svg{width:25px;height:25px}
+[data-k=dates],[data-k=grades],[data-k=money],[data-k=x-gpa],[data-k=x-refund],[data-k=reg]{--icbg:light-dark(#c9922a,#b88a2a)}
+[data-k=attend],[data-k=x-absence],[data-k=standing],[data-k=leave],[data-k=x-plan]{--icbg:light-dark(#b8475b,#c25b6e)}
+[data-k=grad],[data-k=x-track],[data-k=ai],[data-k=guides]{--icbg:light-dark(#3f2a4f,#6c4f86)}
+[data-k=campus],[data-k=start],[data-k=t-calendar]{--icbg:light-dark(#2f4858,#4b6b80)}
+/* section page */
+.shead{display:flex;align-items:center;gap:16px;margin:4px 0 18px}
+.shead .ic{width:60px;height:60px;border-radius:19px}
+.shead .ic svg{width:30px;height:30px}
+.shead .tt{margin:0;font-size:clamp(28px,6.5vw,40px)}
+.shead .sub{margin:4px 0 0}
+.lrows,.qrows{display:grid;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.lrows a,.qrows a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:14px 18px;text-decoration:none;color:var(--ink);font-weight:650;font-size:17px;line-height:1.3;border-top:1px solid var(--line)}
+.lrows a:first-child,.qrows a:first-child{border-top:0}
+.lrows a:hover,.qrows a:hover{background:var(--tint2)}
+.lrows svg,.qrows svg{flex:none;width:18px;height:18px;color:var(--soft)}
+/* numbers strip: swipe sideways */
+.nums{display:flex;gap:12px;background:none;border:0;border-radius:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;margin:0 -2px;scrollbar-width:none}
+.nums::-webkit-scrollbar{display:none}
+.nums div{flex:0 0 152px;scroll-snap-align:start;background:var(--card);box-shadow:var(--shadow);border-radius:var(--r);padding:16px}
+.nums b{font-size:32px}
+.nums span{font-size:14px;color:var(--soft)}
+/* search start */
+#srStart .note{font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:6px 0 0}
+.qh{margin:28px 0 12px;font-size:22px}
+.sbar{background:var(--soft2);border-bottom:0}
+#q{border-radius:16px;min-height:54px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+#q:focus{border-color:var(--brand)}
+.chips button,.chips a{background:var(--card);border-color:var(--line);min-height:44px;padding:8px 16px;font-size:15px}
+.row{border:0;border-radius:16px;box-shadow:var(--shadow);background:var(--card)}
+/* Me and topic pages: softer cards */
+.card{border:0;border-radius:var(--r);background:var(--card);box-shadow:var(--shadow)}
+.topicv .narrow{background:transparent}
+.official{border-radius:16px}
+.pnb{border:0;border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+.savebtn{background:var(--card)}
+/* glassy tab bar */
+.tabbar{background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);box-shadow:none}
+.tabbar a{font-size:12px;gap:4px}
+.tabbar a.on span{background:none;padding:0}
+.tabbar a.on svg{background:var(--tint);border-radius:999px;padding:3px 14px;width:52px;height:30px;box-sizing:border-box}
+.tabbar a svg{width:52px;height:30px;padding:3px 14px;box-sizing:border-box}
+@media(min-width:900px){.tabbar{border-radius:22px;box-shadow:var(--shadow)}}
+@media(max-width:899px){.installbar{border-radius:18px;left:10px;right:10px;bottom:calc(70px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.itile,a.mcard{transition:none}}
+/* registrar forms button */
+.hero .formsbtn,.formsbtn{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px 16px;min-height:64px;border-radius:var(--r);background:#fff;color:#0d2a52;text-decoration:none;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
+.formsbtn .fi{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--gold);color:#3b2a00}
+.formsbtn .fi svg{width:22px;height:22px}
+.formsbtn>span:nth-child(2){flex:1}
+.formsbtn b{display:block;font-size:17px;line-height:1.2}
+.formsbtn small{display:block;font-size:13.5px;line-height:1.3;color:#55657a;margin-top:2px}
+.formsbtn .ext{flex:none;width:20px;height:20px;color:#1a4f8f}
+.formsbtn:active{transform:scale(.98)}
+.formsbtn.inline{margin:0 0 16px;background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.formsbtn.inline small{color:var(--soft)}
+.formsbtn.inline .ext{color:var(--brand)}
+[data-k=forms]{--icbg:light-dark(#c9922a,#b88a2a)}
+/* coming up strip */
+#upBand{padding-top:18px;padding-bottom:0}
+.upc{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;margin:0 -2px;scrollbar-width:none}
+.upc::-webkit-scrollbar{display:none}
+.upcard{flex:0 0 150px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);color:var(--ink);text-decoration:none;min-height:168px}
+.upcard .ud{display:flex;flex-direction:column;align-items:center;justify-content:center;width:56px;height:62px;border-radius:14px;background:var(--tint);color:var(--brand);line-height:1}
+.upcard .ud b{font:650 24px/1 Newsreader,Georgia,serif;margin:3px 0}
+.upcard .ud small{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.upcard .un{font-weight:700;font-size:14.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.upcard .uw{margin-top:auto;font-size:13px;font-weight:700;color:var(--soft)}
+.upcard.on .ud{background:var(--brand);color:#fff}
+.upcard.mine .ud{background:var(--gold);color:#3b2a00}
+.upcard:active{transform:scale(.98)}
+.nowcard .now small{display:none}
+/* sleek:end */
 
 [hidden]{display:none!important}
 img{max-width:100%}
@@ -305,9 +438,48 @@ img{max-width:100%}
 #igClose{width:100%;font:700 16px "Public Sans",sans-serif;background:var(--brand);color:#fff;border:0;border-radius:10px;min-height:48px;cursor:pointer}
 .iosbtn{margin-top:6px;align-self:flex-start;font:700 15px "Public Sans",sans-serif;background:var(--gold);color:#111a26;border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
 .offline-pill{display:inline-block;margin-left:8px;font:700 12.5px "Public Sans",sans-serif;background:var(--gold);color:#111a26;border-radius:999px;padding:2px 10px;vertical-align:middle}
+/* alerts:start (announcements banner + push opt-in; source handbook/alerts-src) */
+.alerts{padding:12px max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px))}
+.alerts[hidden]{display:none}
+.alerts .wrap{display:grid;gap:10px}
+.alert{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;border:1px solid var(--line);border-left:5px solid var(--brand);background:var(--tint);border-radius:0 12px 12px 0;padding:12px 12px 12px 14px}
+.alert.urgent{border-left-color:var(--gold);background:light-dark(#fff6d6,#2e2610)}
+.alert svg{width:22px;height:22px;color:var(--brand);margin-top:2px}
+.alert.urgent svg{color:light-dark(#8a6400,#f1c84b)}
+.alert b{display:block;font-size:16.5px;line-height:1.3}
+.alert p{margin:3px 0 0;font-size:15px;white-space:pre-line}
+.alert .when{display:block;margin-top:4px;font-size:13px;color:var(--soft)}
+.alert a.more{display:inline-block;margin-top:6px;font-weight:700;color:var(--brand)}
+.alert .x{background:none;border:0;color:var(--soft);font:700 22px/1 "Public Sans",sans-serif;min-width:40px;min-height:40px;border-radius:8px;cursor:pointer;margin:-8px -6px 0 0}
+.alert .x:hover{background:var(--tint2);color:var(--ink)}
+.alerts .shownall{justify-self:start;background:none;border:0;color:var(--brand);font:700 14px "Public Sans",sans-serif;padding:4px 0;cursor:pointer;text-decoration:underline}
+.ancard .alert{margin:8px 0}
+.ancard .pushrow{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.ancard .pushst{font-size:14.5px;color:var(--soft);margin:6px 0 0}
+/* alerts:end */
 
 .gd{position:absolute;top:58px;width:9px;height:9px;margin-left:-4px;background:var(--gold);transform:rotate(45deg);border-radius:1px}
 .course p.note{font-size:14px}
+/* faculty redesign (2026-12-14): icon tile colours and grade-due markers in the hero timeline */
+.nowcard .gd{top:-3px;width:10px;height:10px;margin-left:-5px;background:var(--gold);box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+[data-k=dates],[data-k=funds],[data-k=x-dates],[data-k=x-funds],[data-k=t-calendar]{--icbg:light-dark(#c9922a,#b88a2a)}
+[data-k=teaching],[data-k=x-syllabus],[data-k=x-makeup],[data-k=students]{--icbg:light-dark(#1f7a8c,#3a9db1)}
+[data-k=exams],[data-k=x-term],[data-k=x-hours],[data-k=adjunct]{--icbg:light-dark(#4a4596,#7570c4)}
+[data-k=start],[data-k=campus],[data-k=duties],[data-k=t-directory]{--icbg:light-dark(#2f4858,#4b6b80)}
+[data-k=safety]{--icbg:light-dark(#b04a3c,#c9675a)}
+.mcard.flat .minirows a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;text-decoration:none;color:var(--ink);font-weight:650}
+.mcard.flat .minirows{display:grid;gap:8px}
+.mcard.flat .minirows svg{width:16px;height:16px;flex:none;color:var(--soft)}
+/* exam & grading guide (2026-12-14) */
+.gh{font-size:22px;margin:26px 0 8px}
+figure.shot{margin:10px 0 16px}
+figure.shot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff}
+figure.shot figcaption{font-size:13px;color:var(--soft);margin-top:6px}
+pre.tmpl{white-space:pre-wrap;overflow-wrap:anywhere;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--tint2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0 10px}
+.gck{background:var(--tint);border-radius:14px;padding:12px 16px;margin:12px 0 6px}
+.gck ul{margin:6px 0 0;padding:0;list-style:none}
+.gck li{position:relative;padding-left:26px;margin:4px 0}
+.gck li::before{content:"";position:absolute;left:0;top:3px;width:15px;height:15px;border:2px solid var(--brand);border-radius:4px}
 </style>
 </head>
 <body>
@@ -323,54 +495,47 @@ img{max-width:100%}
 <section class="view" id="v-home">
  <div class="band hero">
   <div class="wrap">
-   <div class="top">
-    <div>
-     <h1>Barry Law Interactive Faculty Handbook</h1>
-     <p class="lede">Every policy from the 2026–2027 Faculty Handbook, including the Adjunct Addendum, with a plain-English version beside the official wording. Tap a topic, or search for what you need.</p>
-    </div>
-    <div class="searchbox">
-     <a class="fakesearch" href="#search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Search the handbook</a>
-     <p class="hint">Popular: <button type="button" data-q="grades">grades due</button> <button type="button" data-q="ExamSoft">ExamSoft</button> <button type="button" data-q="syllabus">syllabus</button> <button type="button" data-q="make-up">make-up classes</button> <button type="button" data-q="office hours">office hours</button> <button type="button" data-q="ULWR">ULWR</button></p>
-    </div>
-   </div>
-   <div class="tl" aria-label="2026–2027 academic year timeline">
-    <div class="tlhead"><div class="now" id="now">2026–2027 academic year</div><a href="#x-dates" style="color:var(--brand);font-weight:700;font-size:15px">My deadlines</a></div>
+   <p class="eyebrow">Barry Law · 2026–2027</p>
+   <h1>Faculty Handbook</h1>
+   <a class="fakesearch" href="#search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Search the handbook</a>
+   <div class="hint"></div>
+   <a class="nowcard" href="#x-dates" aria-label="Where we are in the academic year. Open my deadlines.">
+    <div class="now" id="now">2026–2027 academic year</div>
     <div class="track" id="track"></div>
-    <div class="legend"><span><i style="background:var(--brand)"></i>Classes</span><span><i style="background:light-dark(#8fb3e3,#3e6496)"></i>Reading period</span><span><i style="background:light-dark(#13233b,#e8eef6)"></i>Exams</span><span><i style="background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 6px)"></i>Break</span><span><i style="background:var(--gold)"></i>Grades due</span></div>
-    <ul class="next" id="next"></ul>
-   </div>
+    <span class="nowgo">My deadlines ›</span>
+   </a>
+   <ul class="next" id="next" hidden></ul>
   </div>
  </div>
- <div class="band" style="padding-bottom:0"><div class="wrap" id="homeMine"></div></div>
+ <div class="band" id="upBand"><div class="wrap"><div class="sec-h"><h2>Coming up</h2><a href="#x-dates">All dates</a></div><div class="upc" id="homeUp"></div></div></div>
+ <div class="band" id="homeMineBand"><div class="wrap" id="homeMine"></div></div>
  <div class="band">
   <div class="wrap">
-   <div class="sec-h"><h2>Browse by topic</h2><a href="#browse">See all</a></div>
-   <div class="tiles" id="homeTiles"></div>
+   <div class="sec-h"><h2>Explore</h2><a href="#browse">All 10 sections</a></div>
+   <div class="itiles" id="homeTiles"></div>
   </div>
  </div>
- <div class="band" style="padding-top:0">
-  <div class="wrap intro">
-   <div><h2>Quick answers</h2><div class="faq" id="faq"></div></div>
-   <div><h2>Numbers to know</h2>
-    <div class="nums">
-     <div><b>8 hrs</b><span>In-person office hours a week (full-time)</span></div>
-     <div><b>2 wks</b><span>Syllabus on Canvas before the first class</span></div>
-     <div><b>3</b><span>Assessments in every required course</span></div>
-     <div><b>7 days</b><span>Exam in ExamSoft before exams start</span></div>
-     <div><b>14 days</b><span>Earlier still if your assistant uploads it</span></div>
-     <div><b>15 days</b><span>After exams end, grades are due</span></div>
-     <div><b>30 hrs</b><span>Out-of-class work per credit, in every syllabus</span></div>
-     <div><b>45 hrs</b><span>Of work per non-classroom credit</span></div>
-     <div><b>7,500</b><span>Words in a ULWR paper, footnotes included</span></div>
-     <div><b>$200</b><span>Yearly limit on books from development funds</span></div>
-    </div>
+ <div class="band">
+  <div class="wrap">
+   <h2>Numbers to know</h2>
+   <div class="nums" tabindex="0" aria-label="Numbers to know (scrolls sideways)">
+    <div><b>15 days</b><span>After exams end, grades are due</span></div>
+    <div><b>10 days</b><span>Exam ready in ExamSoft, Registrar emailed</span></div>
+    <div><b>2 wks</b><span>Syllabus on Canvas before the first class</span></div>
+    <div><b>19</b><span>Required syllabus elements (Spring 2027)</span></div>
+    <div><b>8 hrs</b><span>In-person office hours a week (full-time)</span></div>
+    <div><b>5,000</b><span>Words per student in a ULW course</span></div>
+    <div><b>3</b><span>Assessments in every required course</span></div>
+    <div><b>30 hrs</b><span>Out-of-class work per credit</span></div>
+    <div><b>45 hrs</b><span>Work per non-classroom credit</span></div>
+    <div><b>$200</b><span>Yearly limit on books from development funds</span></div>
    </div>
   </div>
  </div>
 </section>
 
 <section class="view" id="v-browse" hidden>
- <div class="band"><div class="wrap"><h1 class="tt">Browse the handbook</h1><p class="tsum" id="browseSum">Tap a section to see its topics.</p><div class="tiles" id="browseList"></div></div></div>
+ <div class="band"><div class="wrap"><h1 class="tt">Browse</h1><div class="itiles" id="browseList"></div></div></div>
 </section>
 
 <section class="view" id="v-section" hidden></section>
@@ -384,7 +549,7 @@ img{max-width:100%}
     <label for="q" style="font-weight:700;display:block;margin-bottom:6px">Search every policy and the official wording</label>
     <div class="sb"><input id="q" type="search" placeholder="Try “grades”, “ExamSoft”, “office hours”" autocomplete="off" enterkeyhint="search"><button id="clear" type="button">Clear</button></div>
    </div>
-   <div id="srStart"><p class="note">Popular searches</p><div class="chips"><button type="button" data-q="grades">grades due</button><button type="button" data-q="ExamSoft">ExamSoft</button><button type="button" data-q="syllabus">syllabus</button><button type="button" data-q="make-up">make-up classes</button><button type="button" data-q="office hours">office hours</button><button type="button" data-q="ULWR">ULWR</button><button type="button" data-q="FERPA">FERPA</button><button type="button" data-q="Spend Authorization">Spend Authorization</button><button type="button" data-q="Canvas">Canvas</button><button type="button" data-q="adjunct">adjunct</button></div></div>
+   <div id="srStart"><p class="note">Popular searches</p><div class="chips"><button type="button" data-q="grades">grades due</button><button type="button" data-q="ExamSoft">ExamSoft</button><button type="button" data-q="syllabus">syllabus</button><button type="button" data-q="make-up">make-up classes</button><button type="button" data-q="office hours">office hours</button><button type="button" data-q="FERPA">FERPA</button><button type="button" data-q="Spend Authorization">Spend Authorization</button><button type="button" data-q="Canvas">Canvas</button><button type="button" data-q="adjunct">adjunct</button><button type="button" data-q="attendance">attendance</button><button type="button" data-q="ULW">ULW course</button></div><h2 class="qh">Common questions</h2><div class="qrows" id="faq"></div></div>
    <span id="count" class="note"></span>
    <div class="rows" id="results"></div>
    <div class="empty" id="srEmpty" hidden>Nothing matches that search. Try a shorter word, like “exam” or “Canvas”.</div>
@@ -435,7 +600,7 @@ img{max-width:100%}
 </section>
 
 <section class="view" id="v-tools" hidden>
- <div class="band"><div class="wrap"><h1 class="tt">Tools</h1><p class="tsum">Keep each term on track and work out the rules for your own courses. Everything you enter stays on this device.</p><div class="tiles" id="toolTiles"></div></div></div>
+ <div class="band"><div class="wrap"><h1 class="tt">Tools</h1><p class="sub">Everything you enter stays on this device.</p><div class="itiles" id="toolTiles"></div></div></div>
 </section>
 <section class="view" id="v-setup" hidden><div class="band"><div class="wrap narrow" id="setupBody"></div></div></section>
 <section class="view" id="v-x-term" hidden><div class="band"><div class="wrap narrow" id="termBody"></div></div></section>
@@ -466,7 +631,7 @@ const G=[
 ["funds","Development funds & Workday","Your yearly budget, what gets reimbursed, and what Workday is for."],
 ["campus","Campus services","Who’s where, support staff, IT, the library, printing, mail and parking."],
 ["safety","Safety & campus rules","Emergencies, security, weapons, alcohol, smoking, children and animals."],
-["adjunct","Adjunct faculty","What’s different for adjuncts: contract, office, office hours and ULWR seminars."]
+["adjunct","Adjunct faculty","What’s different for adjuncts: contract, office, office hours and ULW courses."]
 ];
 const T=[];
 const add=(g,id,t,sum,plain,off)=>T.push({g,id,t,sum,plain,off});
@@ -540,7 +705,7 @@ add("dates","calendar","2026–2027 academic calendar","Every date for Fall 2026
 <p>If needed to account for unplanned cancellations, you may schedule make-up classes on these Saturdays:</p>
 <div class="scroll"><table><tbody>
 <tr><th>Fall 2026</th><td>Sep. 12 · Sep. 26 · Oct. 10 · Oct. 24 · Nov. 14</td></tr>
-<tr><th>Spring 2027</th><td>Jan. 30 · Feb. 20 · Mar. 20 · Apr. 3 · Apr. 17</td></tr>
+<tr><th>Spring 2027</th><td>Reserved for unplanned cancellations: Feb. 20 · Apr. 17<br>Required Saturday classes: Jan. 30 (Monday-only courses) · Mar. 20 (Thursday-only) · Apr. 3 (Friday-only)</td></tr>
 <tr><th>Summer 2027</th><td>Jun. 12 · Jun. 26 · Jul. 10</td></tr></tbody></table></div>
 <p class="note">A <b>legislative day</b> (for example, “Legislative Tuesday”) is a weekday that follows a different day’s class schedule, or is taught after the 13th week, so every class meets the ABA’s required instructional minutes. See <a href="#t-holidays">holidays and legislative days</a>.</p>`,
 q("Academic Calendar, notes","**A Legislative Day (for example, “Legislative Tuesday”) is a specific weekday that follows a different day’s class schedule or is taught after the thirteenth week of the semester. It is used as a make-up class day to balance out holidays and ensure that every class meets the number of instructional minutes required by the American Bar Association for the award of credit.")+
@@ -555,15 +720,29 @@ add("dates","holidays","Holidays and legislative days","Which holidays are made 
 <tr><td>Veterans Day</td><td class="n">Wed, Nov. 11</td><td class="n">Tue, Nov. 24</td><td>Wednesday</td></tr>
 <tr><td>Columbus Day / Indigenous People’s Day</td><td class="n">Mon, Oct. 12</td><td>None needed</td><td></td></tr>
 <tr><th colspan="4" style="background:var(--tint)">Spring 2027</th></tr>
-<tr><td>MLK Day</td><td class="n">Mon, Jan. 18</td><td class="n">Fri, Apr. 16</td><td>Monday</td></tr>
-<tr><td>Easter Break</td><td class="n">Thu, Mar. 25</td><td class="n">Mon, Apr. 19</td><td>Thursday</td></tr>
+<tr><td>MLK Day</td><td class="n">Mon, Jan. 18</td><td class="n">Sat, Jan. 30</td><td>Monday-only courses</td></tr>
+<tr><td>Easter Break</td><td class="n">Thu–Fri, Mar. 25–26</td><td class="n">Sat, Mar. 20 · Sat, Apr. 3</td><td>Thursday-only · Friday-only courses</td></tr>
 <tr><td>Presidents’ Day</td><td class="n">Mon, Feb. 15</td><td>None needed</td><td></td></tr>
+<tr><td colspan="4" class="note">Spring 2027 has <b>no legislative days</b>: Fri, Apr. 16 and Mon, Apr. 19 follow their normal schedules (Spring 2027 Syllabus Checklist). Courses meeting twice a week don’t meet on Saturdays. <a href="#t-spring-dates">Class dates by meeting pattern</a><span class="flag">The Faculty Handbook calendar listed Legislative Monday (Fri, Apr. 16) and Legislative Thursday (Mon, Apr. 19). The Spring 2027 Syllabus Checklist replaces those with designated Saturday classes.</span></td></tr>
 <tr><th colspan="4" style="background:var(--tint)">Summer 2027</th></tr>
 <tr><td>Juneteenth</td><td class="n">Fri, Jun. 18</td><td class="n">Tue, Jul. 13</td><td>Friday</td></tr>
 <tr><td>Independence Day</td><td class="n">Mon, Jul. 5</td><td class="n">Mon, Jul. 12<span class="flag">The handbook prints “Jul. 1219”. The calendar’s Legislative Monday is Jul. 12.</span></td><td>Monday</td></tr>
 </tbody></table></div>`,
 q("Holidays Observed and Legislative Days","Below is a list of observed holidays and legislative days for the 2026 – 2027 academic year. Note that observance does not, in all cases, require a legislative day where regularly scheduled instructional time is sufficient to meet the ABA standard for contact time.")+
 q("Holidays table, Columbus Day / President’s Day","No makeup is necessary. Increased instructional time during the semester accounts for this Holiday)."));
+
+add("dates","spring-dates","Spring 2027 class dates by meeting pattern","Every class meeting numbered for your pattern, with holidays removed and the required Saturday classes in place.",
+`<p>Spring 2027 classes run <b>Mon, Jan. 11 – Mon, Apr. 19</b>. Assign readings and due dates to these numbered classes rather than to calendar weeks. The <a href="#x-syllabus">syllabus builder</a> can copy your list.</p>
+<ul><li><b>Once a week on Monday, Thursday or Friday?</b> Holidays leave you one class short, so your 13th class meets on a <b>Saturday</b>: Jan. 30 (Monday), Mar. 20 (Thursday) or Apr. 3 (Friday). You choose the time and whether it’s in person or virtual. Put the date, time and format in your syllabus.</li>
+<li><b>No legislative days</b> this spring: Fri, Apr. 16 and Mon, Apr. 19 (the last day of classes) are regular days. Don’t schedule required sessions after Apr. 19.</li>
+<li><b>Cancel a class?</b> Make it up, in person or remotely. Sat, Feb. 20 and Sat, Apr. 17 are reserved for this, but you aren’t limited to them (see <a href="#t-cancellations">cancelling a class</a>).</li>
+<li>Reading period Apr. 20–25 · exams Apr. 26 – May 7 · <b>grades due Mon, May 24</b>.</li></ul>
+<h4 style="margin:16px 0 4px;font-size:16px">Once a week (13 classes)</h4>
+<p class="note">Saturday classes in bold.</p>
+<div class="scroll"><table><thead><tr><th>Class</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th></tr></thead><tbody><tr><td class="n">1</td><td class="n">Mon, Jan. 11</td><td class="n">Tue, Jan. 12</td><td class="n">Wed, Jan. 13</td><td class="n">Thu, Jan. 14</td><td class="n">Fri, Jan. 15</td></tr><tr><td class="n">2</td><td class="n">Mon, Jan. 25</td><td class="n">Tue, Jan. 19</td><td class="n">Wed, Jan. 20</td><td class="n">Thu, Jan. 21</td><td class="n">Fri, Jan. 22</td></tr><tr><td class="n">3</td><td class="n"><b>Sat, Jan. 30</b></td><td class="n">Tue, Jan. 26</td><td class="n">Wed, Jan. 27</td><td class="n">Thu, Jan. 28</td><td class="n">Fri, Jan. 29</td></tr><tr><td class="n">4</td><td class="n">Mon, Feb. 1</td><td class="n">Tue, Feb. 2</td><td class="n">Wed, Feb. 3</td><td class="n">Thu, Feb. 4</td><td class="n">Fri, Feb. 5</td></tr><tr><td class="n">5</td><td class="n">Mon, Feb. 8</td><td class="n">Tue, Feb. 9</td><td class="n">Wed, Feb. 10</td><td class="n">Thu, Feb. 11</td><td class="n">Fri, Feb. 12</td></tr><tr><td class="n">6</td><td class="n">Mon, Feb. 22</td><td class="n">Tue, Feb. 16</td><td class="n">Wed, Feb. 17</td><td class="n">Thu, Feb. 18</td><td class="n">Fri, Feb. 19</td></tr><tr><td class="n">7</td><td class="n">Mon, Mar. 1</td><td class="n">Tue, Feb. 23</td><td class="n">Wed, Feb. 24</td><td class="n">Thu, Feb. 25</td><td class="n">Fri, Feb. 26</td></tr><tr><td class="n">8</td><td class="n">Mon, Mar. 15</td><td class="n">Tue, Mar. 2</td><td class="n">Wed, Mar. 3</td><td class="n">Thu, Mar. 4</td><td class="n">Fri, Mar. 5</td></tr><tr><td class="n">9</td><td class="n">Mon, Mar. 22</td><td class="n">Tue, Mar. 16</td><td class="n">Wed, Mar. 17</td><td class="n">Thu, Mar. 18</td><td class="n">Fri, Mar. 19</td></tr><tr><td class="n">10</td><td class="n">Mon, Mar. 29</td><td class="n">Tue, Mar. 23</td><td class="n">Wed, Mar. 24</td><td class="n"><b>Sat, Mar. 20</b></td><td class="n">Fri, Apr. 2</td></tr><tr><td class="n">11</td><td class="n">Mon, Apr. 5</td><td class="n">Tue, Mar. 30</td><td class="n">Wed, Mar. 31</td><td class="n">Thu, Apr. 1</td><td class="n"><b>Sat, Apr. 3</b></td></tr><tr><td class="n">12</td><td class="n">Mon, Apr. 12</td><td class="n">Tue, Apr. 6</td><td class="n">Wed, Apr. 7</td><td class="n">Thu, Apr. 8</td><td class="n">Fri, Apr. 9</td></tr><tr><td class="n">13</td><td class="n">Mon, Apr. 19</td><td class="n">Tue, Apr. 13</td><td class="n">Wed, Apr. 14</td><td class="n">Thu, Apr. 15</td><td class="n">Fri, Apr. 16</td></tr></tbody></table></div>
+<h4 style="margin:16px 0 4px;font-size:16px">Twice a week (25 classes)</h4>
+<div class="scroll"><table><thead><tr><th>Class</th><th>Monday/Wednesday</th><th>Tuesday/Thursday</th><th>Wednesday/Friday</th></tr></thead><tbody><tr><td class="n">1</td><td class="n">Mon, Jan. 11</td><td class="n">Tue, Jan. 12</td><td class="n">Wed, Jan. 13</td></tr><tr><td class="n">2</td><td class="n">Wed, Jan. 13</td><td class="n">Thu, Jan. 14</td><td class="n">Fri, Jan. 15</td></tr><tr><td class="n">3</td><td class="n">Wed, Jan. 20</td><td class="n">Tue, Jan. 19</td><td class="n">Wed, Jan. 20</td></tr><tr><td class="n">4</td><td class="n">Mon, Jan. 25</td><td class="n">Thu, Jan. 21</td><td class="n">Fri, Jan. 22</td></tr><tr><td class="n">5</td><td class="n">Wed, Jan. 27</td><td class="n">Tue, Jan. 26</td><td class="n">Wed, Jan. 27</td></tr><tr><td class="n">6</td><td class="n">Mon, Feb. 1</td><td class="n">Thu, Jan. 28</td><td class="n">Fri, Jan. 29</td></tr><tr><td class="n">7</td><td class="n">Wed, Feb. 3</td><td class="n">Tue, Feb. 2</td><td class="n">Wed, Feb. 3</td></tr><tr><td class="n">8</td><td class="n">Mon, Feb. 8</td><td class="n">Thu, Feb. 4</td><td class="n">Fri, Feb. 5</td></tr><tr><td class="n">9</td><td class="n">Wed, Feb. 10</td><td class="n">Tue, Feb. 9</td><td class="n">Wed, Feb. 10</td></tr><tr><td class="n">10</td><td class="n">Wed, Feb. 17</td><td class="n">Thu, Feb. 11</td><td class="n">Fri, Feb. 12</td></tr><tr><td class="n">11</td><td class="n">Mon, Feb. 22</td><td class="n">Tue, Feb. 16</td><td class="n">Wed, Feb. 17</td></tr><tr><td class="n">12</td><td class="n">Wed, Feb. 24</td><td class="n">Thu, Feb. 18</td><td class="n">Fri, Feb. 19</td></tr><tr><td class="n">13</td><td class="n">Mon, Mar. 1</td><td class="n">Tue, Feb. 23</td><td class="n">Wed, Feb. 24</td></tr><tr><td class="n">14</td><td class="n">Wed, Mar. 3</td><td class="n">Thu, Feb. 25</td><td class="n">Fri, Feb. 26</td></tr><tr><td class="n">15</td><td class="n">Mon, Mar. 15</td><td class="n">Tue, Mar. 2</td><td class="n">Wed, Mar. 3</td></tr><tr><td class="n">16</td><td class="n">Wed, Mar. 17</td><td class="n">Thu, Mar. 4</td><td class="n">Fri, Mar. 5</td></tr><tr><td class="n">17</td><td class="n">Mon, Mar. 22</td><td class="n">Tue, Mar. 16</td><td class="n">Wed, Mar. 17</td></tr><tr><td class="n">18</td><td class="n">Wed, Mar. 24</td><td class="n">Thu, Mar. 18</td><td class="n">Fri, Mar. 19</td></tr><tr><td class="n">19</td><td class="n">Mon, Mar. 29</td><td class="n">Tue, Mar. 23</td><td class="n">Wed, Mar. 24</td></tr><tr><td class="n">20</td><td class="n">Wed, Mar. 31</td><td class="n">Tue, Mar. 30</td><td class="n">Wed, Mar. 31</td></tr><tr><td class="n">21</td><td class="n">Mon, Apr. 5</td><td class="n">Thu, Apr. 1</td><td class="n">Fri, Apr. 2</td></tr><tr><td class="n">22</td><td class="n">Wed, Apr. 7</td><td class="n">Tue, Apr. 6</td><td class="n">Wed, Apr. 7</td></tr><tr><td class="n">23</td><td class="n">Mon, Apr. 12</td><td class="n">Thu, Apr. 8</td><td class="n">Fri, Apr. 9</td></tr><tr><td class="n">24</td><td class="n">Wed, Apr. 14</td><td class="n">Tue, Apr. 13</td><td class="n">Wed, Apr. 14</td></tr><tr><td class="n">25</td><td class="n">Mon, Apr. 19</td><td class="n">Thu, Apr. 15</td><td class="n">Fri, Apr. 16</td></tr></tbody></table></div>`,
+q("Syllabus Checklist, Spring 2027: How to Use the Calendar and Meeting Pattern Tables","3. Schedule your Saturday class if your course meets only once per week on Monday, Thursday, or Friday. Holidays leave these courses one weekday class short, so their thirteenth class meets on a designated Saturday (Saturday, January 30 for Monday courses, Saturday, March 20 for Thursday courses, and Saturday, April 3 for Friday courses). You choose the time and whether the class meets in person or virtually, and your syllabus should state the date, time, and format so that students can plan for it. Courses that meet two days a week do not meet on these Saturdays.<br><br>4. Teach on your regular days through the last day of classes. Spring 2027 has no legislative days, so Friday, April 16 is a regular Friday and Monday, April 19 is a regular Monday and the last day of classes. Do not schedule any required class sessions after April 19.<br><br>5. Make up any class you cancel. Under the Student Handbook (Part Two, Section III, Rule 2), every cancelled class must be made up at a scheduled time, and make-up classes may be held in person or remotely at your discretion. Saturday, February 20 and Saturday, April 17 are reserved for this purpose, but you are not limited to those dates."));
 
 /* ---------- TEACHING ---------- */
 add("teaching","academic-rules","The Student Handbook’s rules apply to you","Academic Rules, the Honor Code and grading distributions live in the Student Handbook. Read it every year.",
@@ -574,35 +753,56 @@ add("teaching","academic-rules","The Student Handbook’s rules apply to you","A
 q("Academic Policies","The Academic Rules, Honor Code, and other important student policies are in the Student Handbook. All faculty are expected to be familiar with the contents of the Student Handbook. While some rules have been reproduced here for convenience, it is not a replacement, and all faculty should read the entire Student Handbook at the start of each new academic year.")+
 q("Grading and Submission of Grades","The faculty has adopted grading distributions for both required and elective courses, which are in the Academic Rules section of the Student Handbook. Prior to assigning and submitting course grades, faculty should carefully review those distributions and related requirements for deviations."));
 
-add("teaching","syllabus","Syllabus requirements","What every syllabus must contain, when it must be posted, and who gets a copy.",
+add("teaching","syllabus","Syllabus requirements","The 19 elements on the Spring 2027 Syllabus Checklist, when to post it, and who gets a copy.",
 `<ol class="steps"><li>Write a syllabus for every course you teach.</li>
 <li>Post it on your <b>Canvas course page</b> at least <b>two weeks before the first day of class</b>.</li>
 <li>Submit the final version to the <b>Dean’s Office</b>, following the instructions emailed before each term.</li>
 <li>Go over it with students in the first class.</li></ol>
-<p><b>Every syllabus must include:</b></p>
-<ul><li>Course title, your name, the semester and meeting times</li><li>Required course materials</li><li>Contact information and office hours (open or by appointment)</li>
-<li>Clear, precise <b>student learning outcomes</b> (the ABA requires course-specific outcomes)</li>
-<li>How you evaluate students: the <b>percentage</b> of the final grade for each assessment and the <b>criteria</b> you’ll use</li>
-<li>A class-by-class list of topics and readings</li><li>Attendance and participation policy</li><li>All deadlines and your late-work policy</li><li>Rules for classroom behavior</li><li>Your course recording policy</li>
-<li><b>Experiential courses only:</b> opportunities for student performance, self-evaluation and feedback from you or a site supervisor</li>
-<li><b>Required policy language</b>: workload, non-discrimination, disabilities and the disclaimer (<a href="#t-syllabus-language">the exact wording</a>)</li></ul>
-<p>Counting class participation or presentations toward the grade? <b>Announce it in the syllabus.</b></p>
-<div class="btns" style="margin-top:10px"><a class="btn sm" href="#x-syllabus">Open the syllabus builder</a></div>`,
-q("Course Syllabus Requirements","Faculty must draft a syllabus for each course that they teach and to review the content of the syllabus with students during the first class. The course syllabus should also be posted on the Canvas course webpage, and made available to students no later than two weeks prior to the first day of class. All faculty are required to submit a copy of their finalized syllabus to the Dean’s Office according to the instructions sent via email ahead of each new term.")+
-q("Course Syllabus Requirements","At a minimum, every course syllabus must contain the following information: Course title · Faculty name(s) · Semester and class meeting times · Required Course Materials · Contact information · Office hours (May be open or by appointment) · A clear, precise statement of your student learning outcomes · A clear, precise description of your method for evaluating students. This should include both the percentage of the final grade associated with each assessment and the specific evaluative criteria you will use to assess students’ individual performance on those assignments. · A class-by-class listing of topics and reading assignments · Attendance and participation policy · All relevant deadlines and your policy on late assignments · Course rules or expectations for in-class behavior (e.g., punctuality, respect of others, etc.) · Course recording policy · For experiential courses only: a clear statement of the opportunities for student performance, self-evaluation, and feedback from a faculty member or, for a field placement, a site supervisor. · Required Policy Language (must be included in all syllabi)")+
-q("Note on Student Learning Outcomes","The ABA requires each course syllabus to contain course-specific learning outcomes. […] These goals should describe what you want your students to know upon completion of the course, what skills you expect the students to acquire, and what values your students should understand and integrate into their professional lives. You should articulate the level of proficiency, or competency, you expect for each of these by the completion of the course.")+
-q("Grading and Submission of Grades","If the professor chooses to include class participation, class presentations, etc., in grading, the practice must be announced in the course syllabus."));
+<p><b>Every syllabus must include</b> (Spring 2027 Syllabus Checklist):</p>
+<ul><li><b>Barry Law Identification</b>: Barry University Dwayne O. Andreas School of Law.</li><li><b>Course Title and Number</b>: As listed in the Spring 2027 course schedule.</li><li><b>Course Description</b>: A description of the course.</li><li><b>Faculty Information</b>: Your name, email, and office location.</li><li><b>Required Text(s)</b>: Titles, authors, editions, and ISBN.</li><li><b>Recommended Texts</b>: Titles, authors, editions, and ISBN.</li><li><b>Course Objectives/Learning Outcomes</b></li><li><b>Communication Policy</b></li><li><b>Student Workload Policy</b></li><li><b>List of Graded Assessments</b>: With due dates. See Schedule and Assignment Information.</li><li><b>List of Topics/Readings</b>: use the <a href="#t-spring-dates">class dates for your meeting pattern</a></li><li><b>Grading and Exam Information</b></li><li><b>Classroom Performance Policy</b></li><li><b>Attendance Policy</b>: see <a href="#t-attendance">student attendance</a></li><li><b>Video and Audio Recordings Policy</b></li><li><b>AI Policy</b>: Required if your course departs from the Student Handbook’s AI rule. See AI Policy.</li><li><b>Non-Discrimination Policy</b>: Copy exactly as written. See Non-Discrimination Policy.</li><li><b>Notice for Students with Disabilities</b>: Copy exactly as written. See Students with Disabilities.</li><li><b>Syllabus Disclaimer</b>: Copy exactly as written. See Disclaimer.</li></ul>
+<p>Add anything else your course requires.</p>
+<p><b>Objectives and outcomes.</b> Course objectives are written from your perspective: the content and skills you’ll cover. Learning outcomes are written from the students’: what they should know, be able to do, or value by the end.</p>
+<p><b>Grading.</b> Give each element of the final grade and its weight, with its content and format. Experiential, skills and simulation courses must state the opportunities for performance, self-evaluation and feedback.</p>
+<p><b>Classroom performance.</b> If it counts, announce the policy and how it’s calculated. You may move a grade <b>one increment</b> (B to B+, B- to C+), but never from D to F or F to D.</p>
+<p><b>Recordings.</b> Say whether you record class and share recordings, whether students may record, and any limits.</p>
+<p><b>AI.</b> The Student Handbook (Part Two, §VI, Rule 1) sets the default. A different rule must be in writing in your syllabus and on Canvas. Even if you follow the default, saying so helps.</p>
+<div class="btns" style="margin-top:10px"><a class="btn sm" href="#x-syllabus">Open the syllabus builder</a><a class="btn sm ghost" href="#t-syllabus-language">Required language</a></div>`,
+q("Syllabus Checklist, Spring 2027: Required Syllabus Elements","Every course syllabus must contain the following elements: Barry Law Identification (Barry University Dwayne O. Andreas School of Law.) · Course Title and Number (As listed in the Spring 2027 course schedule.) · Course Description (A description of the course.) · Faculty Information (Your name, email, and office location.) · Required Text(s) (Titles, authors, editions, and ISBN.) · Recommended Texts (Titles, authors, editions, and ISBN.) · Course Objectives/Learning Outcomes (See Course Objectives and Learning Outcomes.) · Communication Policy (See Communication Policy.) · Student Workload Policy (See Student Workload Policy.) · List of Graded Assessments (With due dates. See Schedule and Assignment Information.) · List of Topics/Readings (Use the class dates for your meeting pattern.) · Grading and Exam Information (See Grading Information.) · Classroom Performance Policy (See Classroom Performance.) · Attendance Policy (See Attendance Policy.) · Video and Audio Recordings Policy (See Video and Audio Recordings.) · AI Policy (Required if your course departs from the Student Handbook’s AI rule. See AI Policy.) · Non-Discrimination Policy (Copy exactly as written. See Non-Discrimination Policy.) · Notice for Students with Disabilities (Copy exactly as written. See Students with Disabilities.) · Syllabus Disclaimer (Copy exactly as written. See Disclaimer.)<br>Note: You should add any other components your course requires.")+
+q("Syllabus Checklist: Course Objectives and Learning Outcomes","Course objectives are written from the perspective of the professor and provide information about what content or skills the professor will cover in the course.<br><br>Learning outcomes are to be written from the perspective of the students and should refer to the expected result. Learning outcomes state what students should know, or be able to do, or should value as a result of having taken that course.")+
+q("Syllabus Checklist: Grading Information","Provide the elements comprising the final grade (mid-term exam, quizzes, projects, papers, final exam) and the percentage or proportion each counts toward the final grade. Include the content and format of each requirement.<br>In all experiential, skills, and simulation courses, the syllabus must clearly state opportunities for student performance, self-evaluation, and feedback from a faculty member or, for a field placement, a site supervisor. Doctrinal courses may also include this information if they choose.")+
+q("Syllabus Checklist: Classroom Performance","A professor who wishes to factor classroom participation or performance into the final course grade must announce the policy in the syllabus and explain how it will be calculated.<br><br><b>From the Student Handbook (Part Two, Section V, Rule 3):</b> A professor who announces the policy in the syllabus may raise or lower a course grade by one increment, such as from B to B+ or from a B- to a C+, for a student’s classroom performance. No adjustment based on classroom performance may lower a grade from “D” to “F” or raise a grade from “F” to “D.”")+
+q("Syllabus Checklist: Video and Audio Recordings","Clearly state your policy regarding video and audio recordings in the classroom, including whether you will record and make such recordings available and whether students may make such recordings. Define any limitations you will enforce.")+
+q("Syllabus Checklist: AI Policy","The Student Handbook (Part Two, Section VI, Rule 1) sets the default rule for students’ use of generative AI.<br><br>You may adopt a different AI policy for your course, but any departure from the Handbook rule must be stated in writing in your syllabus and posted on Canvas. Because the Handbook tells students to review each syllabus for its AI policy, a sentence confirming that your course follows the Handbook rule is also helpful even if you make no changes.")+
+q("Faculty Handbook: Course Syllabus Requirements","Faculty must draft a syllabus for each course that they teach and to review the content of the syllabus with students during the first class. The course syllabus should also be posted on the Canvas course webpage, and made available to students no later than two weeks prior to the first day of class. All faculty are required to submit a copy of their finalized syllabus to the Dean’s Office according to the instructions sent via email ahead of each new term."));
 
-add("teaching","syllabus-language","Required syllabus language","The four statements every syllabus must contain, ready to copy.",
-`<p>Every syllabus must include these four statements. The <a href="#x-syllabus">syllabus builder</a> has copy buttons and fills in the workload numbers for you.</p>
-<p><b>1. Student workload.</b> At least <b>30 hours of out-of-class work per credit</b>: 60 hours for 2 credits, 90 for 3, 120 for 4, 150 for 5 and 180 for 6. Say how much in-class and out-of-class work the credit hours require.</p>
+add("teaching","attendance","Student attendance and withdrawing a student","From Spring 2027 you set the attendance rules in your syllabus, and can ask the Senior Associate Dean to drop a student who goes over.",
+`<div class="warnbox"><b>New from Spring 2027.</b> The fixed absence limits (2, 4 or 6 a semester), the sign-in roster rule and the five-day withdrawal notice are gone. <b>Your syllabus now sets the attendance rules</b> for your course.</div>
+<p><b>Put in your syllabus</b></p>
+<ul><li>Whether you excuse absences, and the <b>maximum number allowed</b>.</li>
+<li>What happens when a student goes over.</li>
+<li>How you record attendance, and how a student can <b>correct an erroneous entry</b>.</li></ul>
+<p>You alone decide whether an absence is excused. No student may be penalized for <b>medically necessary pregnancy-related absences</b>, <b>approved disability accommodations</b> or <b>religious observance</b>.</p>
+<p><b>When a student goes over your limit</b></p>
+<ol class="steps"><li>At any time in the semester, file a request with the <b>Senior Associate Dean for Academic Affairs</b> to administratively withdraw the student. In a clinic, you can also do this if the student isn’t consistently working the required case hours.</li>
+<li>The Senior Associate Dean meets with the student, then either drops the student or sets conditions for staying. That decision is final.</li>
+<li>Until then the student stays enrolled and should keep attending.</li></ol>
+<p>A dropped student gets a “W” and still owes the tuition and fees. Any request relies on the policy in your syllabus, so write it carefully.</p>
+<div class="btns" style="margin-top:10px"><a class="btn sm" href="#x-syllabus">Open the syllabus builder</a><a class="btn sm ghost" href="#t-canvas">Taking attendance in Canvas</a></div>`,
+q("Student Handbook, Part Two, §III, Rule 1(A) (effective Spring 2027)","Regular and punctual class attendance is required to earn academic credit. The attendance policy, including any limits on absences, will be announced in each course syllabus. The instructor has the sole authority to set the attendance policy, to determine whether an absence should be excused, and to initiate withdraw for excessive absences. Consistent with state and federal law, no student will be penalized for medically necessary pregnancy-related absences, approved accommodations for a disability, or religious observance.")+
+q("Student Handbook, Part Two, §III, Rule 1(B)","At any time during the semester, if a student’s absences exceed those permitted by the attendance policy described in the course syllabus, the faculty member may file a request with the Senior Associate Dean for Academic Affairs to administratively withdraw the student from the course. In a clinical course, the faculty member may file the same request if the student is not consistently working on cases for the number of hours required by the course requirements.<br><br>The Senior Associate Dean for Academic Affairs will meet with the student to discuss the request and will either drop the student from the course or set specific guidelines for the student’s continued enrollment in the course. The decision of the Senior Associate Dean for Academic Affairs is final. Until that decision is made, the student remains enrolled and should continue to attend the course.<br><br>A student who is dropped under this policy receives a notation of W on the transcript. The student remains responsible for the tuition and fees associated with the course.")+
+q("Syllabus Checklist, Spring 2027: Attendance Policy","Include a detailed attendance policy, including whether you have excused absences, the maximum number of allowed absences, and the consequence for exceeding the maximum number allowed. Describe how attendance will be recorded and how students can correct an erroneous attendance entry.<br><br>Because the Student Handbook (Part Two, Section III, Rule 1) now allows you to ask the Senior Associate Dean for Academic Affairs to drop a student whose absences exceed those permitted by your syllabus, the policy you write here is the standard that any such request will rely on."));
+
+
+add("teaching","syllabus-language","Required syllabus language","Three policies to copy word for word, plus the standard communication and workload language.",
+`<p>The Spring 2027 Syllabus Checklist says to copy three policies <b>exactly as written</b>: <b>Non-Discrimination</b>, <b>Students with Disabilities</b> and the <b>Disclaimer</b>. It also gives standard <b>communication</b> language and sample <b>workload</b> language you may adapt. The <a href="#x-syllabus">syllabus builder</a> has copy buttons for all five.</p>
+<p><b>Student workload.</b> At least <b>30 hours of out-of-class work per credit</b>: 90 hours for 3 credits, 120 for 4, 150 for 5 and 180 for 6. State the in-class and out-of-class work the credit hours require.</p>
 <div class="scroll"><table><thead><tr><th>Credits</th><th class="n">Out-of-class hours (minimum)</th></tr></thead><tbody><tr><td>2</td><td class="n">60</td></tr><tr><td>3</td><td class="n">90</td></tr><tr><td>4</td><td class="n">120</td></tr><tr><td>5</td><td class="n">150</td></tr><tr><td>6</td><td class="n">180</td></tr></tbody></table></div>
-<p><b>2. Non-discrimination policy</b>, <b>3. Policy for students with disabilities</b> and <b>4. Disclaimer</b>: use the wording in “From the handbook”.</p>
-<p class="flag">The disabilities statement gives the email as accessibilityservices@barry.edu, while the handbook’s Students with Disabilities section gives accessibility.services@barry.edu. Check which is current.</p>`,
-q("Student Workload Policy","At a minimum, students must complete 30 hours of out-of-class work for each credit earned. Include a statement regarding the amount of work students are expected to perform, including both in-class and out-of-class time to earn the number of credit hours assigned to the course. [60 hours for a 2-credit course; 90 hours for a 3-credit course; 120 hours for a 4-credit course; 150 hours for a 5-credit course; and, 180 hours for a 6-credit course]<br>Example: “This is an X credit course, offered over a 13-week semester. Accordingly, in addition to the amount of time spent in class, you should plan to devote a minimum of XX hours throughout the semester on out-of-class course-related work.”")+
-q("Non-Discrimination Policy","Barry University adheres to a policy that enables all individuals, regardless of race, color, gender, national origin, age, sexual orientation, veteran’s status, or disability to work and study in an environment unfettered by discriminatory behavior or acts. Harassment of an individual or group will not be condoned and any person—student, faculty, or staff member—who violates this policy will be subject to disciplinary action. Harassment which is considered discriminatory includes actions or conduct (verbal, graphic, gestural or written) directed against any person or group with the intent to demean or create a hostile or threatening environment.")+
-q("Policy for Student with Disabilities","The Office of Accessibility Services provides information, advocacy, and academic accommodations to students with documented disabilities. To register, Voice/TDD: (305) 899-3488; Fax: (305) 899-3056; Email: accessibilityservices@barry.edu ; Website: barry.edu/accessibility-services.<br>To be eligible for disability-related services, students must have a documented disability as defined by the Americans with Disabilities Act (ADA) and Section 504 of the Rehabilitation Act of 1973. Students must request assistance from the Office of Accessibility Services.")+
-q("Disclaimer","The terms of this Syllabus are subject to modification and supplementation at the Professor’s discretion. Students will be notified of any such modification and/or supplementation through the course Canvas page, email, and/or in class. This Syllabus does not constitute a contract between the student and the Professor and/or the university."));
+<p class="flag">The Spring 2027 checklist’s Non-Discrimination Policy is new wording that replaces the statement printed in the Faculty Handbook. Its disabilities notice gives the email as lawschoolaccommodations@barry.edu, while the Faculty Handbook gave accessibilityservices@barry.edu (and accessibility.services@barry.edu elsewhere). The app uses the checklist’s wording.</p>`,
+q("Communication Policy (standard language)","Students are required to communicate through Canvas and to use Barry email. You should check your email at least once a day. All emails will be acknowledged within 48 hours. As a best practice, you should plan on logging into your course at least once a day to check for announcements, read and post to discussion forums, and to contribute to any assignments that may need your attention.")+
+q("Student Workload Policy","At a minimum, students must complete 30 hours of out-of-class work for each credit earned. Include a statement regarding the amount of work students are expected to perform, including both in-class and out-of-class time, to earn the number of credit hours assigned to the course. To meet this requirement, use the following calculations: 90 hours for a 3-credit course, 120 hours for a 4-credit course, 150 hours for a 5-credit course, and 180 hours for a 6-credit course.<br><br><b>Sample language you may adapt:</b> This is a [X] hour course, offered over a 13-week semester. Accordingly, in addition to the amount of time spent in class, you should plan to devote a minimum of [X] hours throughout the semester on out-of-class course-related work.")+
+q("Non-Discrimination Policy (copy exactly)","Barry University does not discriminate on the basis of race, creed, color, ethnicity, national origin, ancestry, religion, gender, sexual orientation, gender identity, gender expression, genetic information, familial status, marital status, pregnancy, age, disability status or military status. This policy applies to students, employees, applicants, and trustees with respect to participation in any program, benefit, activity, or student/employment opportunity offered by the University. Every member of the University community is expected to uphold this policy as a matter of mutual respect and fundamental fairness in human relations. Every student of this institution has a responsibility to conduct himself/herself in accordance with this policy as a condition of enrollment.<br><br>Further, every University employee has an obligation to observe Barry University policies and implementation of federal and state law as a term of employment. No person shall be retaliated against for reporting violations or concerns about prohibited discrimination or bias through appropriate University channels.<br><br>Nothing in this nondiscrimination statement shall require Barry University to act in a manner contrary to the beliefs and teachings of the Catholic Church or the University mission statement.")+
+q("Students with Disabilities (copy exactly)","The Office of Accessibility Services provides information, advocacy, and academic accommodations to students with documented disabilities. To register, Voice/TDD: (305) 899-3488; Fax: (305) 899-3056; Email: lawschoolaccommodations@barry.edu; Website: barry.edu/accessibility-services.<br><br>To be eligible for disability-related services, students must have a documented disability as defined by the Americans with Disabilities Act (ADA) and Section 504 of the Rehabilitation Act of 1973. Students must request assistance first from Barry University’s Office of Accessibility Services. https://www.barry.edu/en/accessibility-services/")+
+q("Disclaimer (copy exactly)","The terms of this Syllabus are subject to modification and supplementation at the Professor’s discretion. Students will be notified of any such modification and/or supplementation through the course Canvas page, email, and/or in class.<br><br>This Syllabus does not constitute a contract between the student and the Professor and/or the university."));
 
 add("teaching","cancellations","Cancelling a class and making it up","Tell students right away, make up every minute of direct instruction, and keep records.",
 `<p>Make every effort to meet every class. If you do have to cancel:</p>
@@ -612,6 +812,7 @@ add("teaching","cancellations","Cancelling a class and making it up","Tell stude
 <li><b>Keep records</b> of all instructional time lost to your cancellations and how you made it up.</li></ol>
 <ul><li>Making it up on campus? Reserve a room through the room reservation system (see <a href="#t-classrooms">classrooms</a>). Faculty are <b>encouraged to hold make-ups remotely</b>, for students’ convenience and to reduce congestion.</li>
 <li>If the <b>Law School</b> cancels classes (weather or another emergency), notice goes on the website and local media, and the Dean’s Office emails students. Consider telling your students how it affects your course. Those classes must be made up too.</li></ul>
+<p class="note"><b>Spring 2027:</b> Sat, Feb. 20 and Sat, Apr. 17 are reserved for unplanned cancellations. Jan. 30, Mar. 20 and Apr. 3 are required Saturday classes for once-a-week Monday, Thursday and Friday courses (<a href="#t-spring-dates">class dates</a>).</p>
 <div class="btns" style="margin-top:10px"><a class="btn sm" href="#x-makeup">Open the make-up class log</a><a class="btn sm ghost" href="#t-calendar">Make-up Saturdays</a></div>`,
 q("Class Cancellations","Faculty must make every effort to meet every scheduled class. If a faculty member cancels class, the faculty member must directly notify students at the earliest possible time through Canvas or email. If a faculty member cannot make the notification themselves, they should contact faculty support for assistance.")+
 q("Class Cancellations","To comply with required instructional time, any cancelled class must be made up by the faculty member through an equal number of minutes of “direct faculty instruction” either in-person or remotely. The academic calendar includes scheduled make-up days, and faculty may, but are not required, to schedule make-up classes on those days. In limited circumstances, faculty may use asynchronous instruction or ask another faculty member to cover a class to make up lost instructional time from a cancelled class. Faculty must maintain records documenting all lost instructional time caused by personal cancellations and the method for making that time up.")+
@@ -629,7 +830,7 @@ q("Faculty Office Hours","Faculty are expected to hold in-person office hours an
 
 add("teaching","canvas","Canvas, attendance and emailing your class","Every course gets a Canvas page. Take attendance in it, and email the class through the course listserv.",
 `<ul><li>A Canvas page is created for every course each semester. Use it for your syllabus, announcements, assignments, quizzes and grading, and keep it up to date.</li>
-<li><b>Take attendance with Canvas’s attendance tool.</b></li>
+<li><b>Take attendance with Canvas’s attendance tool.</b> Your syllabus sets the attendance rules (see <a href="#t-attendance">student attendance</a>).</li>
 <li>Help with Canvas: the Reference Librarians at <a href="mailto:LawReferenceLibrarians@barry.edu">LawReferenceLibrarians@barry.edu</a>.</li>
 <li>The <b>Faculty Resource page</b> on Canvas has key information, forms, and teaching and scholarship resources.</li></ul>
 <p><b>Emailing the whole class from Outlook</b></p>
@@ -673,15 +874,16 @@ add("exams","assessments","Required assessments","Required courses need three as
 <p class="note">You arrange reviews of midterms and other in-semester assessments with your students yourself. Support staff only help with final exam reviews (see <a href="#t-exam-review">exam review</a>).</p>`,
 q("Examinations","Required courses must give three (3) assessments over the duration of the course:<br>Two (2) assessments administered by the faculty member in class or through Canvas.<br>One (1) final examination administered through Examsoft."));
 
-add("exams","exam-prep","Preparing and uploading your final exam","Final Exam Survey by week 6, exam in ExamSoft 7 calendar days before exams start.",
+add("exams","exam-prep","Preparing and uploading your final exam","Final Exam Survey by week 6, exam ready in ExamSoft 10 calendar days before exams start.",
 `<p>You prepare your own final and upload it to <b>ExamSoft</b>, which publishes it for students to download. Training is offered to all faculty.</p>
 <div class="scroll"><table><thead><tr><th>Deadline</th><th>Fall 2026</th><th>Spring 2027</th><th>Summer 2027</th></tr></thead><tbody>
 <tr><td><b>Final Exam Survey</b> due (end of week 6; summer, end of week 3). The Registrar sends it 10 calendar days earlier.</td><td class="n">Fri, Oct. 2<br><span class="note">sent Sep. 22</span></td><td class="n">Fri, Feb. 19*</td><td class="n">Fri, Jun. 18*</td></tr>
-<tr><td>Exam file to your <b>faculty assistant</b>, if they’re uploading it (14 calendar days before the upload deadline)</td><td class="n">Mon, Nov. 16</td><td class="n">Mon, Apr. 5</td><td class="n">Mon, Jun. 28</td></tr>
-<tr><td><b>Exam uploaded to ExamSoft</b> (7 calendar days before the exam period)</td><td class="n">Mon, Nov. 30</td><td class="n">Mon, Apr. 19</td><td class="n">Mon, Jul. 12</td></tr>
+<tr><td><b>Exam ready in ExamSoft and Registrar emailed</b> (Fall: 7 calendar days before exams, per the Faculty Handbook; from Spring 2027: 10 calendar days, per the Faculty Guide to Exams and Grading)</td><td class="n">Mon, Nov. 30</td><td class="n">Fri, Apr. 16</td><td class="n">Fri, Jul. 9</td></tr>
 <tr><td>Exam period begins</td><td class="n">Mon, Dec. 7</td><td class="n">Mon, Apr. 26</td><td class="n">Mon, Jul. 19</td></tr>
 </tbody></table></div>
 <p class="note">*Worked out from the rule; the handbook gives exact survey dates only for Fall 2026. The Registrar’s email confirms each date. Jun. 18, 2027 is Juneteenth, when the school is closed.</p>
+<p>There’s no longer a faculty-assistant hand-off: <b>every faculty member enters their own exam</b> in ExamSoft, following the Faculty Guide to Exams and Grading.<span class="flag">The Faculty Handbook still describes sending the exam file to a faculty assistant 14 days before the ExamSoft deadline. That option has been discontinued.</span></p>
+<div class="btns" style="margin:6px 0 12px"><a class="btn sm" href="#t-guide-create">Step-by-step: creating your exam in ExamSoft</a></div>
 <p><b>Writing the exam</b></p>
 <ul><li><b>Don’t reuse questions</b> in successive terms. Students review their exams.</li>
 <li>Instructions should be clear, give the <b>value of each question</b> and a <b>suggested time</b> for each. Proofread for typos and consistency.</li>
@@ -690,6 +892,72 @@ q("Exam Preparation and Submission","The Law school utilizes ExamSoft software t
 q("Exam Preparation and Submission","All faculty must complete and submit the Final Exam Survey before the end of the sixth week of classes in the Fall or Spring semesters and the end of the third week of classes in the summer term. The survey will be sent by the Registrar’s Office ten (10) calendar days ahead of the submission deadline. For the Fall 2026 semester, the survey will be sent on September 22, 2026, and must be returned by October 2, 2026.")+
 q("Exam Preparation and Submission","Each faculty member is responsible for uploading their own exam(s) to ExamSoft at least seven (7) calendar days prior to the first day of the exam period as stated on the Academic Calendar. Faculty members who need assistance to upload their exam(s) to ExamSoft must submit a properly formatted final exam file to their faculty assistant at least fourteen (14) calendar days before the deadline for submission of the exam to ExamSoft. There will be training offered to all faculty on how to upload exams to ExamSoft.")+
 q("Exam Preparation and Submission","In preparing exams, please be mindful that: Exams are reviewed by students; therefore, faculty should not reuse or recycle the same exam questions in multiple successive terms. Exam instructions should be clear, indicate the value of each question, and recommend the amount of time students should devote to answering each question. Be sure to proofread your exam for typos and consistency. The exam must be of “suitable length and complexity” so that students are fairly tested on their knowledge and on their ability to analyze and communicate that knowledge."));
+
+add("exams","guide-create","Exam guide 1: Creating your exam in ExamSoft","Write it in Word, import it, build and preview the exam, then email the Registrar 10 days before exams.",
+`<div class="warnbox"><b>Deadline:</b> exam built and previewed, and the Registrar emailed, at least <b>10 calendar days before the first day of exams</b>. Spring 2027: <b>Fri, Apr. 16</b> · Summer 2027: <b>Fri, Jul. 9</b>.</div>
+<p>Staff load your course and roster into ExamSoft, assign exam numbers, post the exam for students and enter accommodation time. You do the rest:</p>
+<div class="scroll"><table><thead><tr><th>Phase</th><th>Your task</th><th>When</th></tr></thead><tbody>
+<tr><td>1</td><td>Write and save the exam file</td><td>Any time before the deadline</td></tr>
+<tr><td>2</td><td>Import the questions into ExamSoft</td><td>Once your course appears</td></tr>
+<tr><td>3</td><td>Build and preview the exam, then email the Registrar</td><td>10+ calendar days before exams</td></tr>
+<tr><td>4–5</td><td>Grade, then send scores to Canvas</td><td>After the exam (<a href="#t-guide-grade">guide 2</a>)</td></tr>
+<tr><td>6</td><td>Submit final grades</td><td>By the grading deadline (<a href="#t-guide-colleague">guide 3</a>)</td></tr></tbody></table></div>
+<h3 class="gh">Phase 1: Write the exam file</h3>
+<p>Write in Word, using this format so ExamSoft can read it. Or draft normally and run it through the <b>Exam Converter</b>, which produces a correctly formatted RTF.</p>
+<ul><li><b>Multiple choice and true/false:</b> number and period (<code>1.</code>), question on the same line, each choice on its own line (<code>a.</code>), and one <b>*</b> at the very start of the correct answer.</li>
+<li><b>Multiple answer:</b> start with <code>Type: MA 3.</code> and put <b>*</b> before every correct answer.</li>
+<li><b>Essay:</b> start with <code>Type: E 4.</code></li></ul>
+<pre class="tmpl">1. A landowner knows that children play near an abandoned well on her land, and a child is hurt there. Which doctrine most directly supports the child’s claim?
+a. Assumption of risk
+*b. Attractive nuisance
+c. Res ipsa loquitur
+d. Respondeat superior
+
+Type: MA 3. Which of the following are elements of a negligence claim? Select all that apply.
+*a. Duty
+*b. Breach
+c. Intent
+*d. Causation
+
+Type: E 4. Johnnie was injured on a trampoline located on his neighbor’s property. . . . Discuss whether the landowner is liable.</pre>
+<p><b>Save as RTF</b> after saving a normal Word copy. Windows: File › Save As › Browse › “Rich Text Format (*.rtf)” › Save (click Continue if warned). Mac: File › Save As › File Format “Rich Text Format (.rtf)” › Save. Make later changes in the Word copy and save a new RTF.</p>
+<div class="gck"><b>Checklist</b><ul><li>Every question numbered, with type codes where required</li><li>Every correct answer marked with *</li><li>12-point font, no images (add them after import)</li><li>A copy saved as RTF</li></ul></div>
+<h3 class="gh">Phase 2: Import the questions</h3>
+<p>Sign in to the ExamSoft Legacy Portal at <a href="https://examsoft.com/barrylaw" target="_blank" rel="noopener">examsoft.com/barrylaw</a>.</p>
+<ol class="steps"><li>Click <b>Questions</b>, then <b>Import Questions</b>.</li><li>In the RTF Import panel, click the <b>paperclip</b>, choose your RTF and click Open.</li><li>Choose the filter <b>Clean MSWord Formatting</b> and click Next.</li><li>No errors? Click <b>Import Valid Questions</b>. Errors? Note the question numbers, fix them in Word, save a new RTF and import again.</li></ol>
+<figure class="shot"><img src="guide/eg-01.jpg" loading="lazy" decoding="async" alt="Screenshot: Questions, then Import Questions"><figcaption>Questions, then Import Questions</figcaption></figure><figure class="shot"><img src="guide/eg-02.jpg" loading="lazy" decoding="async" alt="Screenshot: The RTF Import panel and paperclip icon"><figcaption>The RTF Import panel and paperclip icon</figcaption></figure><figure class="shot"><img src="guide/eg-03.jpg" loading="lazy" decoding="async" alt="Screenshot: Choose “Clean MSWord Formatting”"><figcaption>Choose “Clean MSWord Formatting”</figcaption></figure><figure class="shot"><img src="guide/eg-04.jpg" loading="lazy" decoding="async" alt="Screenshot: Import results"><figcaption>Import results</figcaption></figure>
+<p><b>To edit a question</b> (restore italics, add an image, fix wording): click <b>Questions</b>, click the blue link in the <b>ID/Rev</b> column, click <b>Create New Revision/Edit</b>, make the change, then <b>Save</b> and <b>Approve</b>. It isn’t kept until approved; “/2” in the Rev column confirms it.</p>
+<figure class="shot"><img src="guide/eg-05.jpg" loading="lazy" decoding="async" alt="Screenshot: Finding your imported questions"><figcaption>Finding your imported questions</figcaption></figure><figure class="shot"><img src="guide/eg-06.jpg" loading="lazy" decoding="async" alt="Screenshot: Create New Revision / Edit"><figcaption>Create New Revision / Edit</figcaption></figure><figure class="shot"><img src="guide/eg-07.jpg" loading="lazy" decoding="async" alt="Screenshot: Editing a question, then Save and Approve"><figcaption>Editing a question, then Save and Approve</figcaption></figure><figure class="shot"><img src="guide/eg-08.jpg" loading="lazy" decoding="async" alt="Screenshot: “/2” in the Rev column means the edit was saved"><figcaption>“/2” in the Rev column means the edit was saved</figcaption></figure><div class="gck"><b>Checklist</b><ul><li>All questions imported without errors</li><li>Italics, bold and images restored</li><li>Every edit saved and approved</li></ul></div>
+<h3 class="gh">Phase 3: Build and preview the exam</h3>
+<p><b>A. Create it.</b> Click <b>Assessments</b>, open the term folder (e.g. Fall 2026 Finals), click <b>Create New Assessment</b> and choose <b>From Question Bank</b>. Title it <code>Name_Course_Term_Exam</code>, e.g. <code>Smith_Torts_Fall2026_Final</code>, and check the folder.</p>
+<figure class="shot"><img src="guide/eg-09.jpg" loading="lazy" decoding="async" alt="Screenshot: Assessments tab, term folder, Create New Assessment"><figcaption>Assessments tab, term folder, Create New Assessment</figcaption></figure><figure class="shot"><img src="guide/eg-10.jpg" loading="lazy" decoding="async" alt="Screenshot: Choose “From Question Bank”"><figcaption>Choose “From Question Bank”</figcaption></figure><figure class="shot"><img src="guide/eg-11.jpg" loading="lazy" decoding="async" alt="Screenshot: Title and folder"><figcaption>Title and folder</figcaption></figure>
+<p><b>B. Add the questions.</b> Click <b>Add Questions to Assessment</b>, tick each question and click <b>Add Selected to Assessment</b>. It may look as if nothing happened, but a red X in the Actions column means the question was added. Close the window with the black X.</p>
+<figure class="shot"><img src="guide/eg-12.jpg" loading="lazy" decoding="async" alt="Screenshot: Add Questions to Assessment"><figcaption>Add Questions to Assessment</figcaption></figure><figure class="shot"><img src="guide/eg-13.jpg" loading="lazy" decoding="async" alt="Screenshot: Selecting questions to add"><figcaption>Selecting questions to add</figcaption></figure>
+<p><b>C. Order them.</b> Before the first save, drag questions into order and click <b>Reorder</b>. After saving, type new numbers in the Order column and click <b>Reorder by Sort</b>.</p>
+<figure class="shot"><img src="guide/eg-14.jpg" loading="lazy" decoding="async" alt="Screenshot: Reordering before the first save"><figcaption>Reordering before the first save</figcaption></figure><figure class="shot"><img src="guide/eg-15.jpg" loading="lazy" decoding="async" alt="Screenshot: Reordering after saving"><figcaption>Reordering after saving</figcaption></figure>
+<p><b>D. Points.</b> <b>Default</b> keeps each question’s value (1 point each). <b>Assign Evenly to All</b> splits a total you enter. <b>Custom</b> sets each question: pick Assign Evenly first to set the total, then switch to Custom. Leave <b>Display Scores on Exit</b> unchecked for a graded final.</p>
+<figure class="shot"><img src="guide/eg-16.jpg" loading="lazy" decoding="async" alt="Screenshot: Scoring options"><figcaption>Scoring options</figcaption></figure>
+<p><b>E. Security and time.</b> Closed book: check <b>Secure</b>. Open book: leave Secure off and check <b>Block Internet</b>. Check <b>Time Limit</b> and enter minutes; the exam submits itself when time runs out.</p>
+<p><b>F. Tools and attachments.</b> Under Options to Enable, tick the tools students may use. Under Attachments, upload your instructions and any materials, such as a statutory supplement.</p>
+<figure class="shot"><img src="guide/eg-17.jpg" loading="lazy" decoding="async" alt="Screenshot: Security and time limit"><figcaption>Security and time limit</figcaption></figure><figure class="shot"><img src="guide/eg-18.jpg" loading="lazy" decoding="async" alt="Screenshot: Student tools and attachments"><figcaption>Student tools and attachments</figcaption></figure>
+<p><b>G. Preview.</b> Click <b>Save</b>, then <b>Preview</b> (install Examplify if prompted). In Examplify, type “Barry”, choose Barry University School of Law and sign in. Click <b>Download Exam Preview</b> (a new exam can take 15 minutes to appear; the preview lasts 48 hours), then <b>Start Exam Preview</b> and check questions, points, settings and tools. For a printed copy: on the exam’s page, <b>Print/Export</b> › Faculty Review.</p>
+<figure class="shot"><img src="guide/eg-19.jpg" loading="lazy" decoding="async" alt="Screenshot: Preview window"><figcaption>Preview window</figcaption></figure><figure class="shot"><img src="guide/eg-20.jpg" loading="lazy" decoding="async" alt="Screenshot: Signing in to Examplify"><figcaption>Signing in to Examplify</figcaption></figure><figure class="shot"><img src="guide/eg-21.jpg" loading="lazy" decoding="async" alt="Screenshot: Download Exam Preview"><figcaption>Download Exam Preview</figcaption></figure><figure class="shot"><img src="guide/eg-22.jpg" loading="lazy" decoding="async" alt="Screenshot: Start Exam Preview"><figcaption>Start Exam Preview</figcaption></figure><figure class="shot"><img src="guide/eg-23.jpg" loading="lazy" decoding="async" alt="Screenshot: Print/Export for faculty review"><figcaption>Print/Export for faculty review</figcaption></figure><div class="gck"><b>Checklist</b><ul><li>All questions in, in the right order</li><li>Points total correct</li><li>Security, time limit and student tools set</li><li>Instructions and attachments added</li><li>Previewed in Examplify</li></ul></div>
+<h3 class="gh">Last step: email the Registrar</h3>
+<p>The Registrar posts your exam only with your written approval, at least <b>10 days before exams start</b>. Review carefully first: once students download it, fixing a mistake means pulling, copying and reposting the exam, and once posted it can’t be edited.</p>
+<pre class="tmpl" id="regEmail">To: lawregistrar@barry.edu
+Subject: Exam ready for posting: [Course], [Term] [Exam], Prof. [Last name]
+
+My exam is ready for posting in ExamSoft.
+Course and section: [Course number and section]
+Assessment title: [Title from Step 3]
+Folder: [Folder name]
+Exam date and time: [Date and time]
+I have previewed the exam in Examplify and approve it for posting.
+[Your name]</pre>
+<div class="btns"><button type="button" class="btn sm" data-copyfrom="regEmail">Copy email</button><a class="btn sm ghost" href="mailto:lawregistrar@barry.edu?subject=Exam%20ready%20for%20posting%3A%20%5BCourse%5D%2C%20%5BTerm%5D%20%5BExam%5D%2C%20Prof.%20%5BLast%20name%5D&body=My%20exam%20is%20ready%20for%20posting%20in%20ExamSoft.%0ACourse%20and%20section%3A%20%0AAssessment%20title%3A%20%0AFolder%3A%20%0AExam%20date%20and%20time%3A%20%0AI%20have%20previewed%20the%20exam%20in%20Examplify%20and%20approve%20it%20for%20posting.%0A">Open in my email</a></div><span class="note" data-copymsg="regEmail" aria-live="polite"></span>
+<div class="gck"><b>Checklist</b><ul><li>Final review of all questions and settings done</li><li>Email sent to lawregistrar@barry.edu 10+ days before exams</li><li>Exam shows as posted on the Assessments page</li></ul></div><p class="note">Stuck? Email <a href="mailto:lawhelp@barry.edu">lawhelp@barry.edu</a> and say which step you were on. ExamSoft exam-maker support: <a href="tel:+18887923926">888-792-3926</a>.</p>`,
+q("Faculty Guide: Exams and Grading, Part 1","The chart below lists the six phases of the exam and grading process and the faculty tasks for each phase. Law school staff will load all courses and course rosters into ExamSoft, assign student exam numbers, post exams for download by students, and enter time accommodations for students with disabilities.<br>Phase One: Create, format, and save exam file (any time before the exam submission deadline). Phase Two: Import exam questions into ExamSoft (once your course appears in ExamSoft). Phase Three: Create the exam in ExamSoft and preview it; notify the Registrar that the exam is ready (at least 10 calendar days before the first day of exams). Phase Four: Grade the essays; correct any flawed multiple-choice questions (after the exam). Phase Five: Send scores to Canvas (when exam grading is complete). Phase Six: Submit final grades (before grading deadline, academic calendar).")+
+q("Faculty Guide, Part 1, Step 4: Notify the Registrar","The Registrar’s office posts your exam for students. They need your written approval to post by email at least 10 days before the first day of exams.<br>Review the exam carefully before sending. Once students download it, correcting a mistake requires the exam to be removed, copied, and posted again.<br>After you send it: the Registrar posts the exam and sets the download dates. Once posted, the exam can no longer be edited. It will appear under your course on the Assessments page in ExamSoft."));
 
 add("exams","exam-review","Exam review","Students review finals in a 14-day window, and you must also review exams with them before the next term ends.",
 `<p><b>Students’ own review</b> (run by the faculty assistants):</p>
@@ -718,6 +986,41 @@ q("Grading and Submission of Grades","Most exams are graded on an anonymous basi
 q("Grading and Submission of Grades","Final course grades must be submitted by the grading deadline listed on the academic calendar for each term. For all courses, the grading deadline will be fifteen (15) calendar days from the last day of the exam period, unless it falls on a weekend or holiday, in which case it moves to the next business day.<br>Final course grades must be submitted to Colleague by the faculty member directly through Canvas before midnight on the grading deadline. In the Fall 2026 semester, there will be faculty training on how to submit final grades to Colleague. Written instructions will also be posted to the Faculty Resources page on Canvas.")+
 q("Grading and Submission of Grades","Failure to meet the grading submission deadlines set forth on the Academic Calendar has serious and negative implications for other important processes that cannot progress, including financial aid, certification of graduates to bar examining authorities, degree certifications for graduating students, preparation of transcripts, determination of class ranks or good standing for purposes of academic dismissal, probation, or academic supervision, and student job searches. Failure to submit grades by the deadline may constitute neglect of duty and may result in disciplinary action.")+
 q("Grading and Submission of Grades","The faculty has adopted grading distributions for both required and elective courses, which are in the Academic Rules section of the Student Handbook. Prior to assigning and submitting course grades, faculty should carefully review those distributions and related requirements for deviations."));
+
+add("exams","guide-grade","Exam guide 2: Grading in ExamSoft and sending scores to Canvas","Grade essays anonymously, fix flawed multiple-choice questions, then push scores to a hidden Canvas column.",
+`<div class="warnbox">Essays are graded <b>anonymously</b>, by exam number. If a student’s name appears on any grading screen, <b>stop</b> and email <a href="mailto:lawhelp@barry.edu">lawhelp@barry.edu</a>.</div>
+<h3 class="gh">1. Grade the essays</h3>
+<ol class="steps"><li>Click <b>Assessments</b> and your exam’s name, then the <b>Exam Taker Activity</b> tab and the <b>Grade Essays</b> tab.</li><li>Beside the essay question, click <b>Manage Settings/Grade</b>.</li><li>With <b>Basic Grading</b> selected, click <b>Grade Question</b>, then a blue number in the points column.</li><li>Enter the score and any comments on the right and click <b>Save</b>. A green message confirms it. Go on to the next exam taker.</li></ol>
+<figure class="shot"><img src="guide/eg-24.jpg" loading="lazy" decoding="async" alt="Screenshot: Open your exam from Assessments"><figcaption>Open your exam from Assessments</figcaption></figure><figure class="shot"><img src="guide/eg-25.jpg" loading="lazy" decoding="async" alt="Screenshot: Exam Taker Activity tab"><figcaption>Exam Taker Activity tab</figcaption></figure><figure class="shot"><img src="guide/eg-26.jpg" loading="lazy" decoding="async" alt="Screenshot: Grade Essays tab"><figcaption>Grade Essays tab</figcaption></figure><figure class="shot"><img src="guide/eg-27.jpg" loading="lazy" decoding="async" alt="Screenshot: Manage Settings/Grade"><figcaption>Manage Settings/Grade</figcaption></figure><figure class="shot"><img src="guide/eg-28.jpg" loading="lazy" decoding="async" alt="Screenshot: Basic Grading tab and Grade Question"><figcaption>Basic Grading tab and Grade Question</figcaption></figure><figure class="shot"><img src="guide/eg-29.jpg" loading="lazy" decoding="async" alt="Screenshot: Click a blue number in the points column"><figcaption>Click a blue number in the points column</figcaption></figure><figure class="shot"><img src="guide/eg-30.jpg" loading="lazy" decoding="async" alt="Screenshot: Enter the score, then Save"><figcaption>Enter the score, then Save</figcaption></figure>
+<p><b>Grading with a rubric (optional).</b> On the grading setup page, choose <b>Rubrics</b> under Grading Type, click <b>Add Rubrics</b>, tick yours, click <b>Add Selected to Question</b>, adjust the weight and Save. Then click <b>Manage Settings/Grade › Grade Question (All Rubrics)</b>, pick a rating in each row (ExamSoft totals it), add comments and Save.</p>
+<figure class="shot"><img src="guide/eg-31.jpg" loading="lazy" decoding="async" alt="Screenshot: Selecting a rubric"><figcaption>Selecting a rubric</figcaption></figure><figure class="shot"><img src="guide/eg-32.jpg" loading="lazy" decoding="async" alt="Screenshot: Saving the rubric setup"><figcaption>Saving the rubric setup</figcaption></figure><figure class="shot"><img src="guide/eg-33.jpg" loading="lazy" decoding="async" alt="Screenshot: Grade Question (All Rubrics)"><figcaption>Grade Question (All Rubrics)</figcaption></figure><figure class="shot"><img src="guide/eg-34.jpg" loading="lazy" decoding="async" alt="Screenshot: Rating each rubric row"><figcaption>Rating each rubric row</figcaption></figure><div class="gck"><b>Checklist</b><ul><li>Every essay question opened through Manage Settings/Grade</li><li>A score saved for every exam taker on every essay</li><li>Rubric (if used) attached, weight checked, every row rated</li><li>Comments added where you want to give feedback</li></ul></div>
+<h3 class="gh">2. Fix flawed multiple-choice questions</h3>
+<p>Multiple choice is scored automatically. If a key was wrong or more than one answer was defensible, fix it <b>before</b> sending scores: open the exam, click <b>Adjust Scoring</b>, then the pencil icon by the question. Drop it, give everyone full credit, make it a bonus, or change the key (Adjusted Answer) or value (Adjusted Weight). Click <b>Update</b>.</p>
+<figure class="shot"><img src="guide/eg-35.jpg" loading="lazy" decoding="async" alt="Screenshot: Adjust Scoring tab and pencil icon"><figcaption>Adjust Scoring tab and pencil icon</figcaption></figure><figure class="shot"><img src="guide/eg-36.jpg" loading="lazy" decoding="async" alt="Screenshot: Scoring Options and Adjusted Answer"><figcaption>Scoring Options and Adjusted Answer</figcaption></figure>
+<div class="warnbox">Scores become <b>final</b> once sent to Canvas, because that ends anonymity. Finish all essay grading and corrections first.</div>
+<div class="gck"><b>Checklist</b><ul><li>Multiple-choice results reviewed</li><li>Answer key checked for wrong keys or two defensible answers</li><li>Each flawed question fixed, with Update clicked</li><li>All grading and corrections finished before Canvas</li></ul></div>
+<h3 class="gh">3. Send scores to Canvas</h3>
+<p><b>A. In Canvas, hide grades first.</b> Grades › gear icon › <b>Grade Posting Policy</b> › <b>Manually Post Grades</b> › Save. This doesn’t hide grades already in Canvas. Optional: Settings › Course Details › tick <b>Hide totals in student grades summary</b> › Update Course Details.</p>
+<figure class="shot"><img src="guide/eg-37.jpg" loading="lazy" decoding="async" alt="Screenshot: Canvas Grades and the gear icon"><figcaption>Canvas Grades and the gear icon</figcaption></figure><figure class="shot"><img src="guide/eg-38.jpg" loading="lazy" decoding="async" alt="Screenshot: Grade Posting Policy: Manually Post Grades"><figcaption>Grade Posting Policy: Manually Post Grades</figcaption></figure><figure class="shot"><img src="guide/eg-39.jpg" loading="lazy" decoding="async" alt="Screenshot: Hide totals in student grades summary"><figcaption>Hide totals in student grades summary</figcaption></figure>
+<p><b>B. First time only:</b> in ExamSoft, click <b>Assessments</b>, the gear icon at top right, and choose <b>Push Grades to LMS</b> to add the button.</p>
+<figure class="shot"><img src="guide/eg-40.jpg" loading="lazy" decoding="async" alt="Screenshot: Gear icon on the Assessments list"><figcaption>Gear icon on the Assessments list</figcaption></figure><figure class="shot"><img src="guide/eg-41.jpg" loading="lazy" decoding="async" alt="Screenshot: Add the Push Grades to LMS column"><figcaption>Add the Push Grades to LMS column</figcaption></figure>
+<p><b>C. Send.</b> Click <b>Push Grades</b> by your exam, pick a Canvas gradebook column (or type a name for a new one), set Score Type to <b>Points</b>, click <b>Send Grades to LMS</b> and wait for the confirmation.</p>
+<figure class="shot"><img src="guide/eg-42.jpg" loading="lazy" decoding="async" alt="Screenshot: The Push Grades to LMS window"><figcaption>The Push Grades to LMS window</figcaption></figure>
+<p><b>D. Check.</b> In Canvas Grades, compare several students’ scores with ExamSoft.</p>
+<div class="gck"><b>Checklist</b><ul><li>Canvas set to Manually Post Grades before sending</li><li>Push Grades button added (first time only)</li><li>Scores sent as Points and confirmed</li><li>Every student has a score, checked against ExamSoft</li></ul></div><p class="note">Stuck? Email <a href="mailto:lawhelp@barry.edu">lawhelp@barry.edu</a> and say which step you were on. ExamSoft exam-maker support: <a href="tel:+18887923926">888-792-3926</a>.</p>`,
+q("Faculty Guide, Part 2: Grading in ExamSoft","Essays are graded anonymously: each student appears only by exam number. If a student’s name appears on any grading screen, stop and email lawhelp@barry.edu.<br>ExamSoft scores multiple-choice questions automatically. If a question had an incorrect answer key or more than one defensible answer, correct it before sending scores to Canvas.<br>Scores become final once sent to Canvas because they lose anonymity. Complete all essay grading and multiple-choice corrections before Step 3.")+
+q("Faculty Guide, Part 2: Send Scores to Canvas","ExamSoft matches each exam number to the correct student and places the score in your Canvas gradebook. Because this ends anonymity, do it only when grading is final. First set Canvas to hide the scores until you release them.<br>Note: Do this before you click Push Grades in ExamSoft. The setting does not hide grades that are already in Canvas."));
+
+add("exams","guide-colleague","Exam guide 3: Submitting final grades to Colleague","Letter grades only, through Colleague Grade Passback in Canvas, with a Last Attended Date for every F.",
+`<p>Colleague is the official record of grades. You calculate final grades under the Barry Law Grading Rules (Section Five of the Academic Rules) and submit them by the deadline. <b>Colleague accepts letter grades only.</b></p>
+<ol class="steps"><li>In your Canvas course, click <b>Colleague Grade Passback</b> in the left menu.</li><li>Make sure the <b>FINAL</b> tab is selected.</li><li>Enter each student’s final <b>letter grade</b> in the Final column.</li><li>For any <b>F</b>, also enter the student’s <b>Last Attended Date</b>. It’s required.</li><li><b>Save</b> keeps your work without sending it. <b>Submit</b> sends the grades to Colleague. Students see them only after the academic dean approves them.</li><li>After you submit, the <b>Submitted Grade</b> column shows what Colleague received.</li></ol>
+<figure class="shot"><img src="guide/eg-43.jpg" loading="lazy" decoding="async" alt="Screenshot: Colleague Grade Passback in the course menu"><figcaption>Colleague Grade Passback in the course menu</figcaption></figure><figure class="shot"><img src="guide/eg-44.jpg" loading="lazy" decoding="async" alt="Screenshot: The FINAL tab"><figcaption>The FINAL tab</figcaption></figure><figure class="shot"><img src="guide/eg-45.jpg" loading="lazy" decoding="async" alt="Screenshot: Final column and Last Attended Date"><figcaption>Final column and Last Attended Date</figcaption></figure><figure class="shot"><img src="guide/eg-46.jpg" loading="lazy" decoding="async" alt="Screenshot: Save or Submit"><figcaption>Save or Submit</figcaption></figure>
+<p class="note">You can also enter grades one at a time in Self-Service, but that sends each grade immediately, with no chance to review.</p>
+<p><b>If an error appears:</b> clear your browser history for at least the past hour and try again, then try a private (incognito) window. Still failing? Email <a href="mailto:lawhelp@barry.edu">lawhelp@barry.edu</a> with your Canvas course, a screenshot of the exact error and your browser.</p>
+<div class="gck"><b>Checklist</b><ul><li>Grades calculated under the Grading Rules (Academic Rules, Section Five)</li><li>Every grade converted to a letter</li><li>Grade Passback opened, FINAL tab selected</li><li>A letter grade for every student</li><li>Last Attended Date for every F</li><li>Submitted (not just saved) before the deadline</li><li>Submitted Grade column filled in for everyone</li></ul></div>
+<div class="btns" style="margin-top:10px"><a class="btn sm ghost" href="#t-grading">Grading deadlines and rules</a></div>`,
+q("Faculty Guide, Part 3: Submitting Final Grades to Colleague","Colleague is the university’s official record of grades. You are responsible for calculating final course grades using the Barry Law Grading Rules (Section Five of the Academic Rules) and submitting them by the grade deadline. Colleague accepts letter grades only.<br>The recommended method is the Colleague Grade Passback tool in Canvas. (Grades can also be entered one at a time in Self-Service, but that method sends them immediately, without a chance to review.)<br>For any grade of F, also enter the student’s Last Attended Date. This is required.<br>Click Save to keep your work without sending it or click Submit to send the grades to Colleague. Submitted grades become visible to students only after approval by the academic dean."));
+
 
 /* ---------- STUDENTS ---------- */
 add("students","advising","Advising your students","Every faculty member advises students. Keep, and document, regular contact.",
@@ -770,29 +1073,42 @@ add("students","turnitin","Plagiarism and Turnitin","Plagiarism is a strict Hono
 q("Plagiarism Prevention Software","The Law School subscribes to the plagiarism prevention software, Turnitin. This software checks papers against many different sources, including several commercial databases, all other student papers that have been submitted to Turnitin from our school and others, and internet sources. If a student is caught plagiarizing a document, it is a strict violation of the Honor Code of Conduct and must be reported to the Senior Associate Dean for Academic Affairs immediately.")+
 q("Plagiarism Prevention Software","For more details regarding setting up a Turnitin account for an upcoming class or to submit your own paper, please contact the faculty assistants.<br>*Disclaimer: Turnitin is constantly updating and adding to its database. We cannot guarantee that a specific resource is currently in their database. Turnitin is a tool to help identify plagiarism but is not a replacement for your professional knowledge and experience with legal resources and topics."));
 
-add("students","ulwr","Supervising an Upper-Level Writing Requirement paper","What qualifies, the draft-and-feedback process, the format, and your certification deadline.",
-`<div class="warnbox"><b>Your certification deadline</b> (certify the paper and submit it to the Registrar): <b>March 15</b> for spring graduates, <b>June 15</b> for summer graduates, <b>October 15</b> for fall graduates. Set your students’ paper deadline earlier. A student who misses your deadline may not graduate with their class.</div>
-<p><b>The process you must run</b></p>
-<ol class="steps"><li>The student submits at least one outline or draft, and you give <b>individualized written feedback</b>.</li><li>You meet with the student <b>at least once</b> for feedback and assessment.</li><li>The student revises as you direct (organization, thesis or analysis, citations).</li></ol>
-<p><b>The paper</b>: the student’s original work, primarily analytical rather than descriptive, with thorough research in primary and secondary sources, a description of existing law and scholarship, and one or more central theses.</p>
-<p><b>Format</b>: 7,500 words including footnotes, excluding appendices (for a sole-authored brief, only the Statement of Jurisdiction, Argument and Conclusion count) · double-spaced · one-inch margins · page numbers bottom center · Bluebook footnotes · Times New Roman 12 pt.</p>
-<p><b>What qualifies</b></p>
-<ul><li><b>Seminar paper</b>, full-time faculty: if you approve it. No extra credit beyond the seminar.</li>
-<li><b>Seminar paper</b>, adjunct faculty: goes to the Senior Associate Dean, who assigns a full-time faculty member to certify it. The adjunct alone sets the grade (see <a href="#t-adj-ulwr">adjunct seminars</a>).</li>
-<li><b>Note or Comment</b>: supervised and approved by full-time faculty by the end of the student’s fifth semester (or part-time equivalent), published or not.</li>
-<li><b>Directed Research paper</b>: under a full-time faculty member. The student must be in good standing; max <b>2 directed research credits</b> a semester. Unless you teach seminars, you can supervise <b>no more than 3 directed research projects</b> a semester.</li>
-<li><b>Sole-authored brief</b>: for an approved course taught by full-time faculty, meeting your other specifications.</li></ul>`,
-q("Upper-Level Writing Requirement","The supervising professor must certify the completed paper and submit it to the Registrar by March 15 for spring graduates, June 15 for summer graduates, and October 15 for fall graduates. Note: these are the deadlines for the faculty member to certify compliance with the requirement. It is the responsibility of the student to submit the paper to the professor according to the deadline set by the professor. A student who misses the deadline set by their professor, thereby causing a delay in the professor’s certification, may not graduate with their class.")+
-q("Upper-Level Writing Requirement","The student must submit at least one outline or draft and receive individualized written feedback from the faculty supervisor, must meet with the supervisor at least once for feedback and assessment, and must revise the draft as the supervisor directs, whether to improve the organization, to develop the thesis or analysis, or to correct the citations.<br>The paper must be 7,500 words, counting footnotes and excluding appendices; for a sole-authored brief, only the Statement of Jurisdiction, Argument, and Conclusion are counted. The paper must be double-spaced with one-inch margins, bottom-center page numbers, footnotes in standard Bluebook form, and Times New Roman 12-point font.")+
-q("Upper-Level Writing Requirement","The paper must be the student’s original work. It must reflect substantial and thorough research in primary and secondary sources, accurately cited in Bluebook form; describe the state of the existing law and the scholarship in the discipline; advance and defend one or more central theses; and present substantial original analysis that is primarily analytical rather than descriptive.")+
-q("Qualifying papers","1. A seminar paper written for a graded course taught by a full-time faculty member qualifies if that faculty member approves it as satisfying the requirement. No academic credit is awarded beyond the seminar’s own credit.<br>2. A seminar paper written for a course taught by an adjunct faculty member must be submitted to the Senior Associate Dean, who assigns a full-time faculty member to certify whether it meets the requirement, including the format and evaluation criteria above; a paper that does not meet those criteria will not be reviewed. The adjunct faculty member alone determines the course grade, and the certification decision does not affect it.<br>3. A Note or Comment qualifies if it is supervised and approved by a full-time faculty member on or before the completion of the student’s fifth semester, or the part-time equivalent, whether or not it is published. Law Review credit is earned only through membership, and the ULWR adds no additional credit.<br>4. A Directed Research paper qualifies if it is written for graded directed research under a full-time faculty member who approves it as satisfying the requirement. The student must be in good standing and may earn no more than two (2) directed research credits in a single semester, and, except for faculty teaching seminars, no faculty member may supervise more than three (3) directed research projects per semester.<br>5. A sole-authored brief qualifies if it is written for an approved course taught by a full-time faculty member who approves it as satisfying the requirement, and if it meets all other specifications the professor sets."));
+add("students","ulwr","Teaching a ULW course and the ULWR","From Spring 2027: at least 5,000 words, a ULW-designated course, a draft-critique-revision cycle, and passing the course satisfies it.",
+`<div class="warnbox"><b>New policy from Spring 2027.</b> Students now satisfy the Upper-Level Writing Requirement by <b>passing a course designated “ULW”</b> (or through approved Directed Research or a journal note). The old 7,500-word paper, its format rules and the March 15 / June 15 / October 15 certification deadlines are gone, and <b>no separate certification is needed</b>. Students who began approved work under the old policy may finish under it.</div>
+<p><b>Getting your course designated “ULW”</b></p>
+<ul><li>Send a request to the <b>Senior Associate Dean for Academic Affairs</b> by the deadline for course schedule information for that semester. Describe the writing assignments, the expected word count of each, which documents will go through draft and revision, and how much independent research they need.</li>
+<li>To qualify, the course must carry <b>at least 2 credits and be letter graded</b>, can’t be required of all students or be mainly bar prep, and must be taught by full-time faculty or an <b>adjunct approved in advance</b>.</li>
+<li>The designation attaches to the course <b>as you teach it</b>, for one semester or recurring offerings. The Registrar marks it “ULW” on the course schedule.</li></ul>
+<p><b>The writing you assign</b></p>
+<ul><li>At least <b>5,000 words per student</b>, footnotes and endnotes included. It can be one paper or several documents, but at least one must be <b>1,500+ words</b>, and nothing under <b>750 words</b> counts.</li>
+<li>Qualifying forms: research and seminar papers, notes and comments, trial motions with supporting memoranda, appellate briefs, office memos and client letters, contracts and other transactional documents, proposed legislation or regulations, bench memos and draft opinions.</li>
+<li>Not counted: captions, cover pages, tables, signature blocks, certificates of service, appendices, exhibits, boilerplate, fill-in-the-blank forms, and drafts (only the final version counts).</li>
+<li>Taken as a whole it must reflect <b>substantial independent research</b>. Closed-universe assignments can count, but not make up all of it. Each document must be the student’s individual work, not written for a job, field placement or another course.</li></ul>
+<p><b>Your feedback and grading duties</b></p>
+<ol class="steps"><li>Give <b>individualized written assessment</b> on every document that counts.</li>
+<li>Documents making up <b>at least half the words</b> go through a full cycle: complete draft, your individualized written critique, then revision. With several documents, say at the <b>start of the semester</b> which ones.</li>
+<li>Return critiques <b>early enough</b> for meaningful revision. Extra drafts, conferences and a rubric shared in advance are encouraged.</li>
+<li>Make completing all the qualifying work, revisions included, a <b>condition of passing</b>. A passing grade satisfies the requirement.</li></ol>
+<p><b>Other routes</b> (each needs the Senior Associate Dean’s approval <b>before the semester</b>): Directed Research supervised by full-time faculty, or a note or comment for the Barry Law Review or another journal, which the <b>faculty advisor</b> confirms in writing to the Registrar on the form the Registrar provides each term.</p>
+<p><b>Experiential overlap</b>: a course can be designated for both ULW and experiential credit; 3 credits may count toward both the ULWR and the 9-credit Barry experiential requirement.</p>
+<p class="note">You may require drafts, research notes or version histories to confirm authorship. AI use follows the Student Handbook; other tools follow your syllabus. Suspect plagiarism? See <a href="#t-turnitin">Turnitin</a>.</p>`,
+q("ULWR Policy, 1. Purpose of the Requirement","Every candidate for the Juris Doctor must satisfy the Upper-Level Writing Requirement before the degree is conferred. The requirement is the faculty-supervised writing experience after the first year that ABA Standard 303(a)(2) calls for, and its purpose is to ensure that every graduate has researched, analyzed, drafted, and revised legal writing at a depth the first-year curriculum cannot fully reach.<br>Because lawyers write in many forms, a student may satisfy the requirement through a single substantial paper or through a body of shorter scholarly or practice documents, including motions, briefs, memoranda, and transactional instruments, provided that the work as a whole totals at least 5,000 words, inclusive of footnotes and endnotes, and meets the standards of rigor set out in this policy.")+
+q("ULWR Policy, 2. Timing and Eligibility","A student may begin work toward the requirement only after completing the required first-year curriculum, including Legal Research and Writing I and II, whether in the full-time or part-time program. No part of the qualifying work may be prepared before the student becomes eligible.<br>Students are strongly encouraged to satisfy the requirement before their final semester, because a student who does not satisfy it in the final semester will not graduate on schedule.")+
+q("ULWR Policy, 3. Designation of Qualifying Courses","The Senior Associate Dean for Academic Affairs designates the courses through which students may satisfy the requirement, and the Registrar identifies those courses on the published course schedule with the notation “ULW” so that students can plan their registration. Because the structure of the writing depends on how a course is taught, a designation attaches to a course as taught by a particular instructor, and it may be made for a single semester or for recurring offerings.<br>A course is eligible for designation when it meets each of the following conditions:<br>A. The course carries at least two credits and is letter graded.<br>B. The instructor commits in advance to assigning and assessing at least 5,000 words of qualifying written work from each student in the course in accordance with Sections 4 and 5, and to making completion of all of that work, including the revisions required by Section 5, a condition of passing the course for those students.<br>C. The course is taught by a full-time member of the faculty, or by an adjunct faculty member whom the Senior Associate Dean has approved in advance for this purpose.<br>D. The course is not required of all students, and its principal purpose is not bar examination preparation.<br>A faculty member who wishes to have a course designated submits a request to the Senior Associate Dean by the deadline for submitting course schedule information for the relevant semester. The request describes the writing assignments, the anticipated word count of each, the documents that will go through the draft and revision cycle described in Section 5, and the extent of independent research the assignments will require.<br>The Senior Associate Dean will designate enough courses each academic year to give every student a reasonable opportunity to satisfy the requirement before the final semester, including courses scheduled for part-time students, and will seek a balance between scholarly courses and practice-oriented courses. The Senior Associate Dean may decline to renew, or may withdraw for a future semester, the designation of any course that does not meet the standards of this policy.")+
+q("ULWR Policy, 4. Standards for Qualifying Written Work","<b>Length and Composition</b><br>The student’s qualifying written work must total at least 5,000 words, inclusive of footnotes and endnotes. The work need not be a single paper or document: it may consist of several documents, and documents in different forms may be combined, so long as each document counted meets the standards in this section. To ensure sustained analysis, the work must include at least one document of no fewer than 1,500 words, and no document of fewer than 750 words may count toward the total.<br>Captions, cover pages, tables of contents and authorities, signature blocks, certificates of service, appendices, exhibits, and form or boilerplate language the student did not draft do not count. Only the final version of each document counts, so a draft and its revision are not added together.<br><b>Forms of Writing That May Qualify</b><br>The following forms of writing count toward the requirement, and the Senior Associate Dean may approve other forms when designating a course:<br>• research papers, seminar papers, and scholarly notes or comments;<br>• trial-level motions and their supporting memoranda of law;<br>• appellate briefs;<br>• objective office memoranda and client advice letters;<br>• contracts, agreements, and other transactional instruments that the student drafts, together with any explanatory memoranda;<br>• proposed legislation or regulations, together with explanatory or policy memoranda; and<br>• bench memoranda and draft judicial opinions.<br><b>Substance and Quality</b><br>Taken as a whole, the qualifying work must reflect substantial independent legal research by the student. Assignments built on a closed universe of materials supplied by the instructor may count toward the total, but they may not make up the entire body of work. Every document counted must present thorough, accurate, and original legal analysis suited to its intended audience, must use correct citation form under the citation manual the instructor designates, and must meet professional standards of organization, clarity, and mechanics. Form documents completed by filling in blanks, and documents adapted from a precedent without substantial original drafting, do not count.<br><b>Individual and Original Work</b><br>Each document counted must be the student’s individual work. Work produced jointly with other students does not count, although a course may assign collaborative work for other purposes. Work prepared in whole or in significant part for employment, a field placement, another course, or before the student became eligible does not count.")+
+q("ULWR Policy, 5. Drafting, Individualized Feedback, and Revision","Every document counted toward the requirement must receive individualized written assessment from the supervising faculty member, and documents that together account for at least half of the words counted toward the requirement must go through a cycle of complete draft, individualized written critique, and revision. When the qualifying work is a single paper, the student submits a complete draft of the entire paper, receives the instructor’s individualized written critique, and submits a revised final version. When the work consists of several documents, the instructor identifies at the start of the semester which documents will go through that cycle.<br>The instructor must return the critique early enough in the semester for the student to make meaningful revisions before the final version is due. Instructors are encouraged to require additional drafts, outlines, or individual conferences, and to assess the work against a written rubric shared with students in advance.")+
+q("ULWR Policy, 6. Supervision, Passing Grade, and Records","The qualifying work must be supervised and assessed by the instructor of the designated course, who must be a full-time member of the faculty or an adjunct faculty member approved in advance.<br>A student satisfies the requirement by earning a passing grade in a designated course. Because instructors of designated courses make completion of all qualifying work, including the required revisions, a condition of passing, a passing grade establishes that the student has completed the writing this policy requires, and no separate certification is needed. A student who does not pass the course must satisfy the requirement in a later semester through another designated course.")+
+q("ULWR Policy, 7. Directed Research and Law Review","With the approval of the Senior Associate Dean, given before the semester in which the work is undertaken, a student may also satisfy the requirement through either of the following routes:<br>A. Directed Research supervised by a full-time member of the faculty; or<br>B. a note or comment written for the Barry Law Review or another law school journal, provided that the faculty advisor, and not student editors alone, confirms in writing to the Registrar that the piece is the of sufficient length and quality to fulfill the ULW requirement. Each term, the Registrar will provide the faculty advisors for each journal with a single form to record such certification.")+
+q("ULWR Policy, 8. Relationship to the Experiential Learning Requirement","Consistent with ABA Standard 303 and its interpretations, a course may be designated as eligible for both upper-level writing credit and experiential credit, but a student may count the course toward only one of those requirements. Because the ABA requires only six experiential credits and the law school requires nine, three credits may be counted toward both the Barry experiential requirement and the upper-level writing credit. Written work completed in one course may not be counted toward the requirement in any other course.")+
+q("ULWR Policy, 9. Authorship, Academic Integrity, and Research and Drafting Tools","All qualifying work is subject to the Honor Code, and the research, analysis, and drafting must be the student’s own. The policy from the Student Handbook governs the use of generative AI and the syllabus governs the use of other research and drafting tools. To confirm authorship, an instructor may require students to submit drafts, research notes, or document version histories.")+
+q("ULWR Policy, 10. Administration, Review, Exceptions, and Effective Date","The Senior Associate Dean for Academic Affairs administers this policy, and the Registrar maintains the list of designated courses and the declarations. Each academic year the Senior Associate Dean will report the designated courses and their enrollment to the Academic Programs Committee, and the Committee will review the operation of this policy at least once every three years.<br>A student may petition the Senior Associate Dean for an exception to a procedural provision of this policy, such as a deadline. No exception may waive the minimum length, the requirement of faculty supervision, or the draft, critique, and revision cycle. Writing completed at another ABA-approved law school may satisfy the requirement only with the approval of the Senior Associate Dean and upon a showing that the work meets the standards of this policy.<br>This policy takes effect beginning with the Spring 2027 semester and applies to every student who has not satisfied the Upper-Level Writing Requirement before that date. A student who satisfied the requirement under the prior policy need not satisfy it again, and a student who began approved qualifying work under the prior policy may complete it under that policy."));
 
-add("students","ulwr-eval","Evaluating a ULWR paper","The five things a certifiable paper should show.",
-`<p>When you evaluate a paper for the ULWR, it should be well researched, use primary and secondary sources critically, cite everything accurately in Bluebook form, and be original criticism, analysis, synthesis or history of law, advancing and defending at least one central thesis.</p>
-<p>Check that it:</p>
-<ol class="steps"><li>Is the student’s own original work.</li><li>Reflects substantial and thorough legal research.</li><li>Describes the existing law and the scholarship in the field.</li><li>Is clear, well organized, edited and properly cited.</li><li>Has substantial, original, strong analysis that evaluates the law and contributes to the discipline.</li></ol>
-<p class="note">Suspect plagiarism? Use <a href="#t-turnitin">Turnitin</a> and report it.</p>`,
-q("Faculty Evaluation Guidelines","The paper should be well-researched and should make appropriate and critical use of primary and secondary sources with all sources cited accurately and properly (i.e., in “Blue Book” form).<br>The paper should represent original work consisting of criticism, analysis, synthesis, or history of law, or a law-related topic. It must advance and defend one or more central thesis.<br>The paper should be substantial and one that: Is the original work product of the student. Reflects substantial and thorough legal research. Describes the status of the existing law and reflects the scholarship in the discipline. Reflects appropriate clarity, organization, style, editing, and citation. Includes substantial, original, and strong analysis that evaluates the law and contributes to the discipline."));
+add("students","ulwr-eval","Assessing ULW writing","What each document must show to count toward the 5,000 words.",
+`<p>Each document you count toward a student’s ULW total should:</p>
+<ol class="steps"><li>Present thorough, accurate and <b>original legal analysis</b> suited to its audience.</li><li>Use correct citation form under the citation manual <b>you designate</b>.</li><li>Meet professional standards of organization, clarity and mechanics.</li><li>Be the student’s <b>individual</b> work, with substantial original drafting (no fill-in forms or lightly adapted precedents).</li></ol>
+<p>Across all the documents, the work as a whole must reflect <b>substantial independent legal research</b>.</p>
+<p class="note">Full rules: <a href="#t-ulwr">teaching a ULW course</a>.</p>`,
+q("ULWR Policy, 4. Standards for Qualifying Written Work","<b>Length and Composition</b><br>The student’s qualifying written work must total at least 5,000 words, inclusive of footnotes and endnotes. The work need not be a single paper or document: it may consist of several documents, and documents in different forms may be combined, so long as each document counted meets the standards in this section. To ensure sustained analysis, the work must include at least one document of no fewer than 1,500 words, and no document of fewer than 750 words may count toward the total.<br>Captions, cover pages, tables of contents and authorities, signature blocks, certificates of service, appendices, exhibits, and form or boilerplate language the student did not draft do not count. Only the final version of each document counts, so a draft and its revision are not added together.<br><b>Forms of Writing That May Qualify</b><br>The following forms of writing count toward the requirement, and the Senior Associate Dean may approve other forms when designating a course:<br>• research papers, seminar papers, and scholarly notes or comments;<br>• trial-level motions and their supporting memoranda of law;<br>• appellate briefs;<br>• objective office memoranda and client advice letters;<br>• contracts, agreements, and other transactional instruments that the student drafts, together with any explanatory memoranda;<br>• proposed legislation or regulations, together with explanatory or policy memoranda; and<br>• bench memoranda and draft judicial opinions.<br><b>Substance and Quality</b><br>Taken as a whole, the qualifying work must reflect substantial independent legal research by the student. Assignments built on a closed universe of materials supplied by the instructor may count toward the total, but they may not make up the entire body of work. Every document counted must present thorough, accurate, and original legal analysis suited to its intended audience, must use correct citation form under the citation manual the instructor designates, and must meet professional standards of organization, clarity, and mechanics. Form documents completed by filling in blanks, and documents adapted from a precedent without substantial original drafting, do not count.<br><b>Individual and Original Work</b><br>Each document counted must be the student’s individual work. Work produced jointly with other students does not count, although a course may assign collaborative work for other purposes. Work prepared in whole or in significant part for employment, a field placement, another course, or before the student became eligible does not count."));
 
 add("students","nonclass","Supervising non-classroom credit","45 hours of work per credit, a time record every two weeks, and your written certification before the grading deadline.",
 `<p>Non-classroom credit covers: externship field placements, Journals and Law Review, Dean’s Fellows, Directed Research, Moot Court, Trial Team, Research Assistant, Teaching Assistant and VITA Coordinator. In-house clinics are classroom credit.</p>
@@ -920,10 +1236,10 @@ add("campus","directory","Who’s who and where","The Dean’s Office, and where
 <p class="note">Key contacts: IT <a href="mailto:lawhelp@barry.edu">lawhelp@barry.edu</a>, 321-206-5799 · Registrar <a href="mailto:lawregistrar@barry.edu">lawregistrar@barry.edu</a> · Rooms <a href="mailto:lawrooms@barry.edu">lawrooms@barry.edu</a> · Facilities <a href="mailto:lawmaintenance@barry.edu">lawmaintenance@barry.edu</a> · Reference librarians <a href="mailto:LawReferenceLibrarians@barry.edu">LawReferenceLibrarians@barry.edu</a> · Security 321-206-5744 or 407-733-9618</p>`,
 q("Administration and Law School Departments","Office of the Dean – Law Advocacy Center, 3rd Floor, Suite 309. Charles Rose III, Dean and Professor of Law · Kelly K. Curtis, Senior Associate Dean for Academic Affairs, Visiting Professor of Law · Davey Jay, Associate Dean for Student Affairs, Assistant Professor of Law · TBD, Assistant Dean of Administration and Faculty Development · Angelo Milone, Associate Dean of Communications, Digital Marketing and Enrollment Management · Mary Ruggeri, Director of Dean’s Office Operations"));
 
-add("campus","admin-support","Faculty assistants","Two full-time assistants (8–5) and an evening assistant (5–8:30, Mon–Thu) for rosters, copying, exams and more.",
+add("campus","admin-support","Faculty assistants","Two full-time assistants (8–5) and an evening assistant (5–8:30, Mon–Thu) for rosters, copying, exam reviews and more.",
 `<ul><li><b>Two full-time assistants</b>, 8:00 a.m. – 5:00 p.m., Monday – Friday.</li><li><b>One part-time assistant</b>, 5:00 – 8:30 p.m., Monday – Thursday.</li><li>Their office is on the left as you enter the Faculty Building (Faculty Building 100A).</li></ul>
 <p>They can help with:</p>
-<ul><li>Preparing and distributing class rosters (printed daily and placed in your mailbox; return completed rosters to the roster drop box)</li><li>Printing, photocopying and faxing</li><li>Requesting complimentary casebook review copies from publishers</li><li>Running exam reviews with students</li><li>Typing and exam preparation, including uploading your exam if you send the file in time (see <a href="#t-exam-prep">exam deadlines</a>)</li><li>Communicating with students</li><li>Office supplies. <b>Special orders need 5 business days’ notice.</b></li><li>Setting up Turnitin for a class</li></ul>`,
+<ul><li>Preparing and distributing class rosters (printed daily and placed in your mailbox; return completed rosters to the roster drop box)</li><li>Printing, photocopying and faxing</li><li>Requesting complimentary casebook review copies from publishers</li><li>Running exam reviews with students</li><li>Typing and exam preparation (you enter your own exam in ExamSoft: see <a href="#t-guide-create">the exam guide</a>)</li><li>Communicating with students</li><li>Office supplies. <b>Special orders need 5 business days’ notice.</b></li><li>Setting up Turnitin for a class</li></ul>`,
 q("Administrative Support","Administrative support is available to all faculty members. There are two (2) full-time faculty assistants available from 8:00 am – 5:00 pm Monday thru Friday, and one (1) part-time assistant available from 5:00 pm – 8:30 pm, Monday thru Thursday. The Faculty Assistant’s office is located to the left upon entering the Faculty Building.<br>Administrative Assistants provide support in the following ways: Preparation and distribution of class rosters. · Printing, photocopying, and faxing. · Contacting publishers to request complimentary casebook copies for review. · Performing exam reviews with students · Typing and exam preparation. · Communicating with students. · Ordering, maintaining office supply stock levels, and distribution. For special order request, please provide five (5) business day notice."));
 
 add("campus","it","IT help and ID cards","lawhelp@barry.edu or 321-206-5799 for email, classroom tech, laptops, exam software and ID cards.",
@@ -1068,39 +1384,66 @@ q("Adjunct Faculty Responsibilities","Adjunct faculty enjoy many of the same rig
 q("Adjunct Faculty Office Hours","Adjunct Faculty are expected to be available to meet with students at appropriate times before and after class. While there is no requirement that the office hours be scheduled at any particular time, the days and times of the office hours should be reasonable so as to afford students the greatest opportunity to meet with an adjunct faculty member. In addition, all adjunct faculty members must also make themselves available to students for review of their exams.")+
 q("Adjunct Faculty Resource Page on Canvas","Adjunct Faculty have access to the Adjunct Faculty Resource page available on Canvas. The page offers quick access to the academic calendar, adjunct faculty handbook, student handbook, the law school directory, Exam Information Sheet, Instructions on navigating the student portal, and resources to assist you with your teaching."));
 
-add("adjunct","adj-ulwr","Adjunct seminars and the ULWR","A full-time professor certifies the paper; you alone grade it. Make sure the general and format rules are met.",
-`<p>A paper for your seminar can satisfy the ULWR, but a <b>full-time faculty member must certify</b> it meets the criteria (the Senior Associate Dean assigns one). <b>You alone set the grade</b>, and the certification decision doesn’t affect it. A paper that doesn’t meet the criteria won’t be reviewed, so build these into your seminar:</p>
-<p><b>General requirements</b></p>
-<ol class="steps"><li>At least one outline or draft, with your individualized written feedback.</li><li>At least one meeting with you for feedback and assessment.</li><li>Rewriting as you direct (organization, thesis or analysis, citations).</li><li>In-depth research and rigorous analysis, primarily analytical, not descriptive.</li></ol>
-<p><b>Format</b>: individually authored · 7,500 words including footnotes, excluding appendices · double-spaced · one-inch margins · page numbers bottom center · Bluebook footnotes · Times New Roman 12 pt.</p>
-<p class="note">Full rules: <a href="#t-ulwr">supervising a ULWR paper</a>.</p>`,
-q("Upper-Level Writing Requirement (Adjunct Addendum)","A seminar paper written for a graded course taught by an adjunct faculty member can be submitted to satisfy the ULWR; however, a member of the full-time faculty must certify that it meets the criteria. The grade for the paper and the seminar course will be determined exclusively by the adjunct faculty member teaching the seminar course and will not be affected by the full-time faculty member’s determination that the paper does or does not satisfy the writing requirement. A paper written for a seminar taught by an adjunct faculty member must satisfy all the “General” and “Formatting” requirements below. Therefore, adjuncts teaching seminars with papers should ensure that both the “General” and the “Formatting” requirements are met to aid students in fulfilling the ULWR.")+
-q("Upper-Level Writing Requirement (Adjunct Addendum)","To be eligible for ULWR, the following general requirements must have been followed in the preparation of the document: The student must submit at least one (1) outline or initial draft of the written product and receive individualized feedback in writing from the faculty supervisor. The student must meet with the faculty supervisor at least once for feedback, guidance, and individualized assessment of the student’s written product. The student must undertake the re-writing of the draft as directed by the faculty supervisor to better organize its contents; to further develop a point, thesis, or analysis; or to ensure accurate and proper citations. The ULWR paper requires in-depth research and rigorous analysis of a specific topic/ area of law. The paper is to be primarily of an analytical rather than a descriptive nature.<br>To be eligible for ULWR, the student must individually author a rigorous written work in the following format: 7,500-word length, inclusive of footnotes and exclusive of appendices except as indicated below. Line spacing of 2.0 (double-spaced) Margins of one inch. Page numbering at bottom center. Footnotes in standard Blue Book form. A Times New Roman 12-point font."));
+add("adjunct","adj-ulwr","Adjuncts and ULW courses","You can teach a ULW course if the Senior Associate Dean approves you in advance. You supervise and assess the writing yourself.",
+`<p>From Spring 2027, a course taught by an adjunct can be designated “ULW” if the <b>Senior Associate Dean for Academic Affairs approves you in advance</b> for this purpose. You then supervise and assess the qualifying writing yourself, and a passing grade in your course satisfies the requirement. A full-time professor no longer certifies seminar papers.</p>
+<ul><li>Ask for designation by the course schedule deadline, describing your assignments, word counts, the documents that will be revised, and the research required.</li>
+<li>Assign at least <b>5,000 words</b> per student and run the <b>draft, written critique and revision</b> cycle.</li>
+<li>Make completing all the work, revisions included, a condition of passing.</li></ul>
+<p class="note">Directed Research must be supervised by full-time faculty. Full rules: <a href="#t-ulwr">teaching a ULW course</a>.</p>`,
+q("ULWR Policy, 3. Designation of Qualifying Courses","The Senior Associate Dean for Academic Affairs designates the courses through which students may satisfy the requirement, and the Registrar identifies those courses on the published course schedule with the notation “ULW” so that students can plan their registration. Because the structure of the writing depends on how a course is taught, a designation attaches to a course as taught by a particular instructor, and it may be made for a single semester or for recurring offerings.<br>A course is eligible for designation when it meets each of the following conditions:<br>A. The course carries at least two credits and is letter graded.<br>B. The instructor commits in advance to assigning and assessing at least 5,000 words of qualifying written work from each student in the course in accordance with Sections 4 and 5, and to making completion of all of that work, including the revisions required by Section 5, a condition of passing the course for those students.<br>C. The course is taught by a full-time member of the faculty, or by an adjunct faculty member whom the Senior Associate Dean has approved in advance for this purpose.<br>D. The course is not required of all students, and its principal purpose is not bar examination preparation.<br>A faculty member who wishes to have a course designated submits a request to the Senior Associate Dean by the deadline for submitting course schedule information for the relevant semester. The request describes the writing assignments, the anticipated word count of each, the documents that will go through the draft and revision cycle described in Section 5, and the extent of independent research the assignments will require.<br>The Senior Associate Dean will designate enough courses each academic year to give every student a reasonable opportunity to satisfy the requirement before the final semester, including courses scheduled for part-time students, and will seek a balance between scholarly courses and practice-oriented courses. The Senior Associate Dean may decline to renew, or may withdraw for a future semester, the designation of any course that does not meet the standards of this policy.")+
+q("ULWR Policy, 6. Supervision, Passing Grade, and Records","The qualifying work must be supervised and assessed by the instructor of the designated course, who must be a full-time member of the faculty or an adjunct faculty member approved in advance.<br>A student satisfies the requirement by earning a passing grade in a designated course. Because instructors of designated courses make completion of all qualifying work, including the required revisions, a condition of passing, a passing grade establishes that the student has completed the writing this policy requires, and no separate certification is needed. A student who does not pass the course must satisfy the requirement in a later semester through another designated course."));
 
 /* ---------- FAQ ---------- */
 const FAQ=[
 ["I have to cancel class. What now?","Tell students via Canvas or email right away, make up every minute, and keep a record.","cancellations"],
-["When is my exam due in ExamSoft?","7 calendar days before exams start. If your assistant uploads it, they need it 14 days before that.","exam-prep"],
+["When is my exam due in ExamSoft?","Built, previewed and the Registrar emailed 10 calendar days before exams start.","exam-prep"],
+["How do I build my exam in ExamSoft?","Word file, RTF import, build and preview, then email the Registrar.","guide-create"],
+["How do I send grades to Colleague?","Letter grades through Colleague Grade Passback in Canvas.","guide-colleague"],
 ["When are grades due?","By midnight on Jan. 4, May 24 and Aug. 9, through Canvas into Colleague.","grading"],
-["What must my syllabus include?","Outcomes, grading breakdown, schedule, policies and four required statements. Post it 2 weeks early.","syllabus"],
+["What must my syllabus include?","The 19 elements on the Spring 2027 Syllabus Checklist. Post it 2 weeks early.","syllabus"],
+["A student keeps missing class.","Apply your syllabus policy, then ask the Senior Associate Dean to withdraw the student.","attendance"],
+["How does a course count for the ULWR?","Get it designated “ULW”: 5,000+ words, draft and revision, completion required to pass.","ulwr"],
 ["A parent is asking about their child’s grades.","Not without a fully executed FERPA release.","ferpa"],
 ["A student asks me for an accommodation.","Send them to the Office of Accessibility Services. Don’t arrange it yourself.","disability"],
 ["I think a student plagiarized.","Report it to the Senior Associate Dean for Academic Affairs immediately.","turnitin"],
 ["How many office hours do I need?","At least 8 in-person hours a week, posted each semester.","office-hours"]
 ];
 
-document.getElementById('faq').innerHTML=FAQ.map(f=>`<a href="#t-${f[2]}"><b>${f[0]}</b><span>${f[1]}</span></a>`).join('');
+document.getElementById('faq').innerHTML=FAQ.map(f=>`<a href="#t-${f[2]}"><span>${f[0]}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join('');
 
 /* ---------- RENDER APP VIEWS ---------- */
 const $=id=>document.getElementById(id);
 const GN=Object.fromEntries(G.map(g=>[g[0],g]));
 const CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 $('topics').innerHTML=T.map((t,i)=>{const p=T[i-1],n=T[i+1];return `<article class="view topicv" id="t-${t.id}" data-g="${t.g}" hidden><div class="band"><div class="wrap narrow"><a class="crumb" href="#s-${t.g}">${GN[t.g][1]}</a><h1 class="tt">${t.t}</h1><p class="tsum">${t.sum}</p><div class="body"><div class="plain"><h4>The short version</h4>${t.plain}</div><details class="official"><summary><h4>From the handbook</h4><span>Official wording</span></summary>${t.off}</details></div><div class="pn">${p?`<a class="pnb" href="#t-${p.id}"><small>‹ Previous</small>${p.t}</a>`:''}${n?`<a class="pnb nx" href="#t-${n.id}"><small>Next ›</small>${n.t}</a>`:''}</div></div></div></article>`}).join('');
-const tile=g=>{const n=T.filter(t=>t.g===g[0]).length;return `<a class="tile" href="#s-${g[0]}"><b>${g[1]}</b><span>${g[2]}</span><em>${n} topic${n>1?'s':''} ›</em></a>`};
-$('homeTiles').innerHTML=G.map(tile).join('');
+/* ---------- ICONS (landing tiles) ---------- */
+const IC=(d)=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ICONS={
+start:'<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/>',
+dates:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.3" fill="currentColor"/>',
+teaching:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4M7.5 8.5h6M7.5 11.5h9"/>',
+exams:'<path d="M14.5 3.5H6.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-10z"/><path d="M14.5 3.5v5h5M8.5 13.5h7M8.5 17h4.5"/>',
+students:'<circle cx="9" cy="8" r="3.4"/><path d="M2.8 20c.7-3.4 3.1-5.4 6.2-5.4s5.5 2 6.2 5.4"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.2c2.5.2 4.2 2 4.7 4.8"/>',
+duties:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/>',
+funds:'<rect x="2.5" y="6" width="19" height="12.5" rx="2.5"/><circle cx="12" cy="12.25" r="2.75"/><path d="M6 9.5v5.5M18 9.5v5.5"/>',
+campus:'<path d="M3 20.5h18M5 20.5V10M19 20.5V10M9.5 20.5V10M14.5 20.5V10M2.5 10 12 4l9.5 6z"/>',
+safety:'<path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6z"/><path d="M12 8.5v5M12 16.5h.01"/>',
+adjunct:'<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><circle cx="12" cy="10" r="2.8"/><path d="M7.5 17.5c.8-2 2.4-3 4.5-3s3.7 1 4.5 3"/>',
+'x-term':'<circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.7 2.7L16.2 9.4"/>',
+'x-dates':'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v3l2 1.3"/>',
+'x-syllabus':'<path d="M9 5.5H6.5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-12a2 2 0 0 0-2-2H15"/><rect x="9" y="3.5" width="6" height="4" rx="1"/><path d="M8.5 14l2.2 2.2 4.8-4.8"/>',
+'x-makeup':'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5"/>',
+'x-hours':'<circle cx="12" cy="12.5" r="8"/><path d="M12 8v4.5l3 2M9.5 2.5h5"/>',
+'x-funds':'<path d="M4 8.5h14.5a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2H5.5A1.5 1.5 0 0 1 4 18.5V6a2 2 0 0 1 2-2h10.5v4.5"/><circle cx="16" cy="14.25" r="1.3" fill="currentColor"/>',
+'t-calendar':'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 13.5h.01M12 13.5h.01M16.5 13.5h.01M7.5 17h.01M12 17h.01"/>',
+'t-directory':'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>'
+};
+const itile=(href,key,label,extra)=>`<a class="itile" href="#${href}" data-k="${key}"><span class="ic">${IC(ICONS[key]||ICONS.start)}</span><b>${label}</b>${extra||''}</a>`;
+const tile=g=>itile('s-'+g[0],g[0],g[1]);
+const HOMEG=['teaching','exams','dates','students','duties','funds'];
+$('homeTiles').innerHTML=HOMEG.map(k=>tile(GN[k])).join('');
 $('browseList').innerHTML=G.map(tile).join('');
-$('browseSum').textContent=`${G.length} sections and ${T.length} topics. Tap a section to see its topics.`;
-const renderSection=k=>{const g=GN[k],ts=T.filter(t=>t.g===k);$('v-section').innerHTML=`<div class="band"><div class="wrap narrow"><a class="crumb" href="#browse">All sections</a><h1 class="tt">${g[1]}</h1><p class="tsum">${g[2]}</p><div class="rows">${ts.map(t=>`<a class="row" href="#t-${t.id}"><span><b>${t.t}</b><span>${t.sum}</span></span>${CHEV}</a>`).join('')}</div></div></div>`};
+const renderSection=k=>{const g=GN[k],ts=T.filter(t=>t.g===k);$('v-section').innerHTML=`<div class="band"><div class="wrap narrow"><div class="shead"><span class="ic" data-k="${k}">${IC(ICONS[k]||ICONS.start)}</span><div><h1 class="tt">${g[1]}</h1><p class="sub">${ts.length} topic${ts.length>1?'s':''}</p></div></div><div class="lrows">${ts.map(t=>`<a href="#t-${t.id}"><span>${t.t}</span>${CHEV}</a>`).join('')}</div></div></div>`};
 const wide=matchMedia('(min-width:1001px)');
 const setOff=()=>document.querySelectorAll('details.official').forEach(d=>d.open=wide.matches);
 setOff();
@@ -1137,11 +1480,14 @@ const CAL=[
 ["Last day for students’ full tuition refund on dropped classes","2027-01-19",0,"Tue, Jan. 19"],
 ["Presidents Day (closed, no classes)","2027-02-15",0,"Mon, Feb. 15"],
 ["Spring Break","2027-03-08","2027-03-12","Mon, Mar. 8 – Fri, Mar. 12"],
+["Saturday Makeup Day (Thursday-only courses)","2027-03-20",0,"Sat, Mar. 20"],
 ["Easter Break","2027-03-25","2027-03-28","Thu, Mar. 25 – Sun, Mar. 28"],
-["Summer 2027 Registration Period","2027-03-31","2027-06-04","Wed, Mar. 31 – Jun. 4<span class=\"flag\">The handbook says “Monday, Jun. 4”; June 4, 2027 is a Friday.</span>"],
+["Saturday Makeup Day (Monday-only courses)","2027-01-30",0,"Sat, Jan. 30"],
+["Saturday Reserved for Unplanned Cancellations","2027-02-20",0,"Sat, Feb. 20"],
+["Summer 2027 Registration Period","2027-03-31","2027-06-04","Wed, Mar. 31 – Fri, Jun. 4"],
+["Saturday Makeup Day (Friday-only courses)","2027-04-03",0,"Sat, Apr. 3"],
 ["Fall 2027 Registration Period","2027-04-07","2027-08-30","Wed, Apr. 7 – Mon, Aug. 30"],
-["Legislative Monday","2027-04-16",0,"Fri, Apr. 16"],
-["Legislative Thursday","2027-04-19",0,"Mon, Apr. 19"],
+["Saturday Reserved for Unplanned Cancellations","2027-04-17",0,"Sat, Apr. 17"],
 ["Last Day of Classes","2027-04-19",0,"Mon, Apr. 19"],
 ["Last Day for students to withdraw (“W”)","2027-04-19",0,"Mon, Apr. 19"],
 ["Reading Period","2027-04-20","2027-04-25","Tue, Apr. 20 – Sun, Apr. 25"],
@@ -1163,7 +1509,7 @@ const CAL=[
 ["Final Exam Period","2027-07-19","2027-07-23","Mon, Jul. 19 – Fri, Jul. 23"],
 ["Final Grades Due from Faculty","2027-08-09",0,"Mon, Aug. 9"]]]
 ];
-const MAKEUP={f26:['2026-09-12','2026-09-26','2026-10-10','2026-10-24','2026-11-14'],s27:['2027-01-30','2027-02-20','2027-03-20','2027-04-03','2027-04-17'],u27:['2027-06-12','2027-06-26','2027-07-10']};
+const MAKEUP={f26:['2026-09-12','2026-09-26','2026-10-10','2026-10-24','2026-11-14'],s27:['2027-02-20','2027-04-17'],u27:['2027-06-12','2027-06-26','2027-07-10']};
 const D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 document.getElementById('calTables').innerHTML=CAL.map(t=>`<h4 style="margin:14px 0 4px;font-size:16px">${t[0]}</h4><div class="scroll"><table><tbody>${t[1].map(r=>{const end=D(r[2]||r[1]);const past=end<today;const due=/Grades Due/.test(r[0]);return `<tr${past?' style="color:var(--soft)"':''}><td>${due?'<b>'+r[0]+'</b>':r[0]}</td><td class="n">${r[3]}</td></tr>`}).join('')}</tbody></table></div>`).join('');
@@ -1220,7 +1566,7 @@ try{ME=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){ME={}}
 /* Saved in two places on the device (localStorage and IndexedDB) so one being cleared doesn't lose it; faculty can also copy a backup code. */
 const LSOK=(()=>{try{localStorage.setItem('fh-t','1');localStorage.removeItem('fh-t');return true}catch(e){return false}})();
 const idb=(mode,fn)=>new Promise((res,rej)=>{try{const r=indexedDB.open('fh-handbook',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onerror=()=>rej(r.error);r.onsuccess=()=>{try{const t=r.result.transaction('kv',mode);const q=fn(t.objectStore('kv'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)}catch(e){rej(e)}}}catch(e){rej(e)}});
-const fillME=()=>{ME.saved=ME.saved||[];ME.recent=ME.recent||[];ME.chk=ME.chk||{};ME.ann=ME.ann||{};ME.syl=ME.syl||{};ME.mk=ME.mk||[];ME.fund=ME.fund||{b:'',rows:[]};ME.hrs=ME.hrs||{}};
+const fillME=()=>{if(ME.p&&ME.p.upload==='assist')ME.p.upload='self';ME.saved=ME.saved||[];ME.recent=ME.recent||[];ME.chk=ME.chk||{};ME.ann=ME.ann||{};ME.syl=ME.syl||{};ME.mk=ME.mk||[];ME.fund=ME.fund||{b:'',rows:[]};ME.hrs=ME.hrs||{}};
 let askedPersist=false;
 const keep=()=>{ME.ts=Date.now();const s=JSON.stringify(ME);try{localStorage.setItem(KEY,s)}catch(e){}idb('readwrite',o=>o.put(s,KEY)).catch(()=>{});
  if(!askedPersist){askedPersist=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}}};
@@ -1245,13 +1591,13 @@ const P=()=>ME.p;
 const isAdj=()=>P()&&P().role==='adj';
 const label=(arr,k)=>(arr.find(x=>x[0]===k)||[,''])[1];
 const ROLE=[['ft','Full-time faculty'],['adj','Adjunct faculty']];
-const UPL=[['self','I upload it myself'],['assist','My faculty assistant uploads it'],['none','I don’t give an ExamSoft final']];
+const UPL=[['self','I give a final exam in ExamSoft'],['none','I don’t give an ExamSoft final']];
 
 /* terms */
 const TERMS=[
- {k:'f26',n:'Fall 2026',syl:'2026-08-10',start:'2026-08-24',survSent:'2026-09-22',surv:'2026-10-02',survCalc:0,asst:'2026-11-16',up:'2026-11-30',ex:'2026-12-07',exEnd:'2026-12-18',due:'2027-01-04'},
- {k:'s27',n:'Spring 2027',syl:'2026-12-28',start:'2027-01-11',survSent:'2027-02-09',surv:'2027-02-19',survCalc:1,asst:'2027-04-05',up:'2027-04-19',ex:'2027-04-26',exEnd:'2027-05-07',due:'2027-05-24'},
- {k:'u27',n:'Summer 2027',syl:'2027-05-18',start:'2027-06-01',survSent:'2027-06-08',surv:'2027-06-18',survCalc:1,asst:'2027-06-28',up:'2027-07-12',ex:'2027-07-19',exEnd:'2027-07-23',due:'2027-08-09'}];
+ {k:'f26',n:'Fall 2026',syl:'2026-08-10',start:'2026-08-24',survSent:'2026-09-22',surv:'2026-10-02',survCalc:0,up:'2026-11-30',ex:'2026-12-07',exEnd:'2026-12-18',due:'2027-01-04'},
+ {k:'s27',n:'Spring 2027',syl:'2026-12-28',start:'2027-01-11',survSent:'2027-02-09',surv:'2027-02-19',survCalc:1,up:'2027-04-16',ex:'2027-04-26',exEnd:'2027-05-07',due:'2027-05-24'},
+ {k:'u27',n:'Summer 2027',syl:'2027-05-18',start:'2027-06-01',survSent:'2027-06-08',surv:'2027-06-18',survCalc:1,up:'2027-07-09',ex:'2027-07-19',exEnd:'2027-07-23',due:'2027-08-09'}];
 const TBYK=Object.fromEntries(TERMS.map(t=>[t.k,t]));
 const curTerm=()=>TERMS.find(t=>D(t.due)>=today)||TERMS[TERMS.length-1];
 
@@ -1261,15 +1607,13 @@ const myDeadlines=()=>{const p=P()||{};const out=[];const A=(n,s,topic,note,e)=>
   A(`${t.n} syllabus posted on Canvas`,t.syl,'syllabus','Two weeks before the first class');
   if(p.upload!=='none'){
    A(`${t.n} Final Exam Survey due`,t.surv,'exam-prep',t.survCalc?'Worked out from the rule (end of week '+(t.k==='u27'?'3':'6')+'). Confirm with the Registrar’s email':'Sent by the Registrar on Sep. 22');
-   if(p.upload==='assist')A(`${t.n} exam file to your faculty assistant`,t.asst,'exam-prep','14 calendar days before the ExamSoft deadline');
-   A(`${t.n} exam uploaded to ExamSoft`,t.up,'exam-prep','7 calendar days before exams start');}
+   A(`${t.n} exam ready in ExamSoft, Registrar emailed`,t.up,'guide-create',t.k==='f26'?'7 calendar days before exams start':'10 calendar days before exams start');}
   A(`${t.n} grades due (by midnight)`,t.due,'grading','Through Canvas into Colleague');
  });
  A('Student review of Fall 2026 exams','2027-01-20','exam-review','3rd Wednesday of January, 14 calendar days','2027-02-02');
  A('Last day to review Fall 2026 exams with students','2027-05-07','exam-review','Before the end of the Spring semester');
  A('Student review of Spring and Summer 2027 exams','2027-09-08','exam-review','2nd Wednesday of September, 14 calendar days','2027-09-21');
  A('Graduation ceremony (regalia required)','2027-05-14','graduation');
- if(p.ulwr==='y'){A('ULWR certification for spring graduates','2027-03-15','ulwr','Set your students’ paper deadline earlier');A('ULWR certification for summer graduates','2027-06-15','ulwr','Set your students’ paper deadline earlier');A('ULWR certification for fall graduates','2027-10-15','ulwr','Set your students’ paper deadline earlier')}
  return out};
 const KEYCAL=/First Day of Classes|Last Day of Classes|Exam Period|Reading Period|Add\/Drop|Spring Break|Thanksgiving|Christmas|Easter|Legislative/i;
 const calItems=()=>all.filter(x=>KEYCAL.test(x.n)).map(x=>({...x,topic:/Legislative/.test(x.n)?'holidays':'calendar'}));
@@ -1289,22 +1633,29 @@ const TERMCHK=t=>{const p=P()||{},adj=isAdj();return [
   ['syl2',`Syllabus posted on Canvas by ${dFmt(D(t.syl))}`,'syllabus'],
   ['syl3','Final syllabus sent to the Dean’s Office','syllabus'],
   ['oh',adj?'Times I’m available before and after class set':'Class times and 8 office hours posted','office-hours'],
-  ['cv','Canvas course page set up','canvas']]],
+  ['cv','Canvas course page set up','canvas'],
+  ['attp','Attendance policy in the syllabus: limit, excused absences, consequence, how to correct a record','attendance'],
+  t.k==='s27'&&['sat','Monday-, Thursday- or Friday-only course? Saturday class date, time and format in the syllabus','spring-dates'],
+  p.ulwr==='y'&&['ulw1','ULW course: documents for the draft, critique and revision cycle named for students','ulwr']]],
  ['During the term',[
   ['att','Taking attendance in Canvas every class','canvas'],
   ['asmt','Two in-class or Canvas assessments given (required courses)','assessments'],
   ['mk','Every cancelled class made up and documented','cancellations','x-makeup'],
-  ['ev','Class time given for course evaluations','evaluations']]],
+  ['ev','Class time given for course evaluations','evaluations'],
+  p.ulwr==='y'&&['ulw2','ULW course: written critiques returned in time for real revision','ulwr']]],
  ['Final exam',[
   p.upload!=='none'&&['surv',`Final Exam Survey submitted (${t.survCalc?'about ':''}${dFmt(D(t.surv))})`,'exam-prep'],
   p.upload!=='none'&&['ex1','Exam proofread: instructions, point values, suggested times','exam-prep'],
   p.upload!=='none'&&['ex2','New questions, not reused from recent terms','exam-prep'],
-  p.upload==='assist'&&['ex3',`Exam file to my faculty assistant by ${dFmt(D(t.asst))}`,'exam-prep'],
-  p.upload!=='none'&&p.upload!=='assist'&&['ex4',`Exam uploaded to ExamSoft by ${dFmt(D(t.up))}`,'exam-prep'],
+  p.upload!=='none'&&['ex4',`Exam built in ExamSoft and previewed in Examplify by ${dFmt(D(t.up))}`,'guide-create'],
+  p.upload!=='none'&&['ex6',`Registrar emailed to approve posting by ${dFmt(D(t.up))}`,'guide-create'],
   p.upload==='none'&&['ex5','Final assessment planned and announced in the syllabus','assessments']]],
  ['Grades and after',[
+  p.upload!=='none'&&['es1','Essays graded in ExamSoft and flawed multiple-choice questions fixed','guide-grade'],
+  p.upload!=='none'&&['es2','Canvas set to Manually Post Grades, then scores pushed and checked','guide-grade'],
   ['gr1','Grades checked against the grading distributions','grading'],
-  ['gr2',`Grades submitted through Canvas by midnight, ${dFmt(D(t.due))}`,'grading'],
+  ['gr2',`Letter grades submitted in Colleague Grade Passback by midnight, ${dFmt(D(t.due))} (Last Attended Date for any F)`,'guide-colleague'],
+  p.ulwr==='y'&&['ulw3','ULW course: all writing, revisions included, done before giving a passing grade','ulwr'],
   p.nc==='y'&&['nc','Non-classroom credit certified to the Registrar before the grading deadline','nonclass'],
   ['rv','Post-exam reviews with students scheduled','exam-review']]]
 ].map(([h,it])=>[h,it.filter(Boolean)])};
@@ -1317,6 +1668,7 @@ const ANNUAL=()=>{const adj=isAdj();return [
  !adj&&['a6','Peer observation of my teaching completed','peer'],
  !adj&&['a7','Regular contact with my advisees documented','advising'],
  !adj&&['a8','Faculty meeting schedule on my calendar','meetings'],
+ P()&&P().ulwr==='y'&&['a11','ULW designation requested from the Senior Associate Dean by the course schedule deadline','ulwr'],
  ['a9','Graduation, Fri. May 14, 2027, in regalia','graduation'],
  adj&&['a10','Personnel file complete (CV, transcripts, forms, W-4, I-9)','adj-contract']
 ].filter(Boolean)};
@@ -1340,23 +1692,23 @@ const renderSetup=()=>{const p=P()||{role:'',upload:'',ulwr:'',nc:''};const o=(a
  $('setupBody').innerHTML=`<h1 class="tt">Make it yours</h1><p class="tsum">Four quick questions so the app shows the deadlines and checklists that apply to you. Your answers stay on this device.</p>
  <form class="form" id="setupForm">
  <label>Are you full-time or adjunct faculty?<select id="suRole" required><option value="">Choose…</option>${o(ROLE,p.role)}</select></label>
- <label>Who uploads your final exams to ExamSoft?<select id="suUp">${o(UPL,p.upload||'self')}</select><small>If your assistant uploads it, they need the file 14 calendar days before the ExamSoft deadline.</small></label>
- <label>Do you supervise Upper-Level Writing Requirement papers?<select id="suUl">${o([['n','No'],['y','Yes']],p.ulwr||'n')}</select></label>
+ <label>Do you give a final exam in ExamSoft?<select id="suUp">${o(UPL,p.upload==='none'?'none':'self')}</select><small>You build it yourself and email the Registrar 10 calendar days before exams.</small></label>
+ <label>Do you teach a ULW-designated course, or supervise ULWR writing (Directed Research or a journal)?<select id="suUl">${o([['n','No'],['y','Yes']],p.ulwr||'n')}</select></label>
  <label>Do you supervise non-classroom credit (externship placements, journals, directed research, RAs or TAs)?<select id="suNc">${o([['n','No'],['y','Yes']],p.nc||'n')}</select></label>
  <div class="btns"><button class="btn" type="submit">Save</button>${P()?'<a class="btn ghost" href="#me">Cancel</a>':''}</div></form>`;
  $('setupForm').addEventListener('submit',e=>{e.preventDefault();if(!$('suRole').value){$('suRole').focus();return}ME.p={role:$('suRole').value,upload:$('suUp').value,ulwr:$('suUl').value,nc:$('suNc').value};keep();location.hash='home'});
 };
 
 /* syllabus builder */
-const SYLITEMS=[['title','Course title, your name, semester and meeting times'],['mat','Required course materials'],['contact','Contact information and office hours'],['slo','Clear, precise student learning outcomes'],['eval','How students are evaluated: % of grade for each assessment and the criteria'],['sched','Class-by-class topics and reading assignments'],['att','Attendance and participation policy'],['late','All deadlines and your late-work policy'],['behav','Classroom behavior expectations'],['rec','Course recording policy'],['exp','Experiential courses: performance, self-evaluation and feedback opportunities'],['part','Participation or presentations in the grade? Announced here'],['wl','Student Workload Policy statement'],['nd','Non-Discrimination Policy statement'],['dis','Policy for Students with Disabilities statement'],['disc','Disclaimer']];
-const STMT={
- nd:'Barry University adheres to a policy that enables all individuals, regardless of race, color, gender, national origin, age, sexual orientation, veteran’s status, or disability to work and study in an environment unfettered by discriminatory behavior or acts. Harassment of an individual or group will not be condoned and any person—student, faculty, or staff member—who violates this policy will be subject to disciplinary action. Harassment which is considered discriminatory includes actions or conduct (verbal, graphic, gestural or written) directed against any person or group with the intent to demean or create a hostile or threatening environment.',
- dis:'The Office of Accessibility Services provides information, advocacy, and academic accommodations to students with documented disabilities. To register, Voice/TDD: (305) 899-3488; Fax: (305) 899-3056; Email: accessibilityservices@barry.edu ; Website: barry.edu/accessibility-services.\n\nTo be eligible for disability-related services, students must have a documented disability as defined by the Americans with Disabilities Act (ADA) and Section 504 of the Rehabilitation Act of 1973. Students must request assistance from the Office of Accessibility Services.',
- disc:'The terms of this Syllabus are subject to modification and supplementation at the Professor’s discretion. Students will be notified of any such modification and/or supplementation through the course Canvas page, email, and/or in class. This Syllabus does not constitute a contract between the student and the Professor and/or the university.'};
-const wlText=cr=>`This is a ${cr} credit course, offered over a 13-week semester. Accordingly, in addition to the amount of time spent in class, you should plan to devote a minimum of ${cr*30} hours throughout the semester on out-of-class course-related work.`;
-const renderSyl=()=>{const b=$('sylBody'),cr=+ME.sylCr||3,st=ME.syl;const done=SYLITEMS.filter(([id])=>st[id]).length;
+const SYLITEMS=[["ident", "Barry Law identification"], ["title", "Course title and number (as in the Spring 2027 schedule)"], ["desc", "Course description"], ["contact", "Faculty information: name, email, office location"], ["mat", "Required texts (title, author, edition, ISBN)"], ["rec2", "Recommended texts (title, author, edition, ISBN)"], ["slo", "Course objectives and learning outcomes"], ["comm", "Communication policy"], ["wl", "Student workload policy"], ["assess", "List of graded assessments, with due dates"], ["sched", "Topics and readings, by class date for your meeting pattern"], ["eval", "Grading and exam information (each element and its weight)"], ["part", "Classroom performance policy (and how it’s calculated)"], ["att", "Attendance policy (limit, excused absences, consequence, corrections)"], ["rec", "Video and audio recordings policy"], ["ai", "AI policy (required if you depart from the Student Handbook rule)"], ["nd", "Non-Discrimination Policy, copied exactly"], ["dis", "Notice for Students with Disabilities, copied exactly"], ["disc", "Syllabus Disclaimer, copied exactly"]];
+const STMT={"comm": "Students are required to communicate through Canvas and to use Barry email. You should check your email at least once a day. All emails will be acknowledged within 48 hours. As a best practice, you should plan on logging into your course at least once a day to check for announcements, read and post to discussion forums, and to contribute to any assignments that may need your attention.", "nd": "Barry University does not discriminate on the basis of race, creed, color, ethnicity, national origin, ancestry, religion, gender, sexual orientation, gender identity, gender expression, genetic information, familial status, marital status, pregnancy, age, disability status or military status. This policy applies to students, employees, applicants, and trustees with respect to participation in any program, benefit, activity, or student/employment opportunity offered by the University. Every member of the University community is expected to uphold this policy as a matter of mutual respect and fundamental fairness in human relations. Every student of this institution has a responsibility to conduct himself/herself in accordance with this policy as a condition of enrollment.\n\nFurther, every University employee has an obligation to observe Barry University policies and implementation of federal and state law as a term of employment. No person shall be retaliated against for reporting violations or concerns about prohibited discrimination or bias through appropriate University channels.\n\nNothing in this nondiscrimination statement shall require Barry University to act in a manner contrary to the beliefs and teachings of the Catholic Church or the University mission statement.", "dis": "The Office of Accessibility Services provides information, advocacy, and academic accommodations to students with documented disabilities. To register, Voice/TDD: (305) 899-3488; Fax: (305) 899-3056; Email: lawschoolaccommodations@barry.edu; Website: barry.edu/accessibility-services.\n\nTo be eligible for disability-related services, students must have a documented disability as defined by the Americans with Disabilities Act (ADA) and Section 504 of the Rehabilitation Act of 1973. Students must request assistance first from Barry University’s Office of Accessibility Services. https://www.barry.edu/en/accessibility-services/", "disc": "The terms of this Syllabus are subject to modification and supplementation at the Professor’s discretion. Students will be notified of any such modification and/or supplementation through the course Canvas page, email, and/or in class.\n\nThis Syllabus does not constitute a contract between the student and the Professor and/or the university."};
+const SPRINGPATS={"Monday only": ["2027-01-11", "2027-01-25", "2027-01-30", "2027-02-01", "2027-02-08", "2027-02-22", "2027-03-01", "2027-03-15", "2027-03-22", "2027-03-29", "2027-04-05", "2027-04-12", "2027-04-19"], "Tuesday only": ["2027-01-12", "2027-01-19", "2027-01-26", "2027-02-02", "2027-02-09", "2027-02-16", "2027-02-23", "2027-03-02", "2027-03-16", "2027-03-23", "2027-03-30", "2027-04-06", "2027-04-13"], "Wednesday only": ["2027-01-13", "2027-01-20", "2027-01-27", "2027-02-03", "2027-02-10", "2027-02-17", "2027-02-24", "2027-03-03", "2027-03-17", "2027-03-24", "2027-03-31", "2027-04-07", "2027-04-14"], "Thursday only": ["2027-01-14", "2027-01-21", "2027-01-28", "2027-02-04", "2027-02-11", "2027-02-18", "2027-02-25", "2027-03-04", "2027-03-18", "2027-03-20", "2027-04-01", "2027-04-08", "2027-04-15"], "Friday only": ["2027-01-15", "2027-01-22", "2027-01-29", "2027-02-05", "2027-02-12", "2027-02-19", "2027-02-26", "2027-03-05", "2027-03-19", "2027-04-02", "2027-04-03", "2027-04-09", "2027-04-16"], "Monday/Wednesday": ["2027-01-11", "2027-01-13", "2027-01-20", "2027-01-25", "2027-01-27", "2027-02-01", "2027-02-03", "2027-02-08", "2027-02-10", "2027-02-17", "2027-02-22", "2027-02-24", "2027-03-01", "2027-03-03", "2027-03-15", "2027-03-17", "2027-03-22", "2027-03-24", "2027-03-29", "2027-03-31", "2027-04-05", "2027-04-07", "2027-04-12", "2027-04-14", "2027-04-19"], "Tuesday/Thursday": ["2027-01-12", "2027-01-14", "2027-01-19", "2027-01-21", "2027-01-26", "2027-01-28", "2027-02-02", "2027-02-04", "2027-02-09", "2027-02-11", "2027-02-16", "2027-02-18", "2027-02-23", "2027-02-25", "2027-03-02", "2027-03-04", "2027-03-16", "2027-03-18", "2027-03-23", "2027-03-30", "2027-04-01", "2027-04-06", "2027-04-08", "2027-04-13", "2027-04-15"], "Wednesday/Friday": ["2027-01-13", "2027-01-15", "2027-01-20", "2027-01-22", "2027-01-27", "2027-01-29", "2027-02-03", "2027-02-05", "2027-02-10", "2027-02-12", "2027-02-17", "2027-02-19", "2027-02-24", "2027-02-26", "2027-03-03", "2027-03-05", "2027-03-17", "2027-03-19", "2027-03-24", "2027-03-31", "2027-04-02", "2027-04-07", "2027-04-09", "2027-04-14", "2027-04-16"]};
+const wlText=cr=>`This is a ${cr} hour course, offered over a 13-week semester. Accordingly, in addition to the amount of time spent in class, you should plan to devote a minimum of ${cr*30} hours throughout the semester on out-of-class course-related work.`;
+const patDay=x=>D(x).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const patText=k=>SPRINGPATS[k].map((x,i)=>`Class ${i+1}: ${patDay(x)}${D(x).getDay()===6?' (Saturday class)':''}`).join('\n');
+const renderSyl=()=>{const b=$('sylBody'),cr=+ME.sylCr||3,st=ME.syl,pat=SPRINGPATS[ME.sylPat]?ME.sylPat:'Monday/Wednesday';const done=SYLITEMS.filter(([id])=>st[id]).length;
  const box=(k,h,txt)=>`<div class="course"><div class="top2"><b>${h}</b><button type="button" class="btn sm ghost" data-copy="${k}">Copy</button></div><p class="note" style="margin:0;white-space:pre-line">${esc(txt)}</p><span class="note" data-msg="${k}" aria-live="polite"></span></div>`;
- b.innerHTML=`<h1 class="tt">Syllabus builder</h1><p class="tsum">Check your syllabus against the handbook’s required items, and copy the required statements. Post it on Canvas two weeks before the first class and send the final to the Dean’s Office.</p>
+ b.innerHTML=`<h1 class="tt">Syllabus builder</h1><p class="tsum">Tick off the 19 elements on the Spring 2027 Syllabus Checklist, copy the required language, and get your class dates. Post it on Canvas two weeks before the first class.</p>
  <div class="ringrow" style="margin-bottom:8px">${ring(Math.round(done/SYLITEMS.length*100))}<div><b>${done} of ${SYLITEMS.length} items in</b><br><button type="button" class="btn sm ghost" id="sylReset" style="margin-top:6px">Start a new syllabus</button></div></div>
  <div class="trk">${SYLITEMS.map(([id,l])=>`<label class="ti${st[id]?' done':''}"><input type="checkbox" data-s="${id}" ${st[id]?'checked':''}><span class="tl2">${l}</span><span></span></label>`).join('')}</div>
  <h2 style="font-size:24px;margin:22px 0 8px">Required statements</h2>
@@ -1364,12 +1716,17 @@ const renderSyl=()=>{const b=$('sylBody'),cr=+ME.sylCr||3,st=ME.syl;const done=S
  <div class="course"><div class="top2"><b>Student Workload Policy</b><button type="button" class="btn sm ghost" data-copy="wl">Copy</button></div>
  <label class="form" style="gap:4px"><span style="font-weight:700;font-size:14px">Credits</span><select id="sylCr">${[1,2,3,4,5,6].map(c=>`<option ${c===cr?'selected':''}>${c}</option>`).join('')}</select></label>
  <p class="note" style="margin:0" id="wlOut">${esc(wlText(cr))}</p><span class="note">Minimum: 30 hours of out-of-class work per credit (${cr*30} hours for ${cr} credit${cr>1?'s':''}).</span><span class="note" data-msg="wl" aria-live="polite"></span></div>
- ${box('nd','Non-Discrimination Policy',STMT.nd)}${box('dis','Policy for Students with Disabilities',STMT.dis)}${box('disc','Disclaimer',STMT.disc)}</div>
- <p class="note">Wording copied exactly from the handbook. <a href="#t-syllabus">All syllabus requirements</a> · <a href="#t-syllabus-language">Required language</a></p>`;
+ ${box('comm','Communication Policy (standard language)',STMT.comm)}${box('nd','Non-Discrimination Policy',STMT.nd)}${box('dis','Notice for Students with Disabilities',STMT.dis)}${box('disc','Disclaimer',STMT.disc)}</div>
+ <h2 style="font-size:24px;margin:22px 0 8px">Spring 2027 class dates</h2>
+ <div class="tool"><div class="course"><div class="top2"><b>Your meeting pattern</b><button type="button" class="btn sm ghost" data-copy="pat">Copy</button></div>
+ <label class="form" style="gap:4px"><select id="sylPat">${Object.keys(SPRINGPATS).map(k=>`<option ${k===pat?'selected':''}>${k}</option>`).join('')}</select></label>
+ <ol class="note" style="margin:0;padding-left:1.6em">${SPRINGPATS[pat].map(x=>`<li>${/^Sat/.test(patDay(x))?`<b>${patDay(x)} (Saturday class)</b>`:patDay(x)}</li>`).join('')}</ol><span class="note" data-msg="pat" aria-live="polite"></span></div></div>
+ <p class="note">Wording copied exactly from the Spring 2027 Syllabus Checklist. <a href="#t-syllabus">All syllabus requirements</a> · <a href="#t-syllabus-language">Required language</a> · <a href="#t-spring-dates">All class date tables</a></p>`;
  b.querySelectorAll('[data-s]').forEach(x=>x.addEventListener('change',()=>{st[x.dataset.s]=x.checked;keep();const y=scrollY;renderSyl();scrollTo(0,y)}));
  $('sylReset').addEventListener('click',()=>{ME.syl={};keep();renderSyl()});
  $('sylCr').addEventListener('change',e=>{ME.sylCr=+e.target.value;keep();const y=scrollY;renderSyl();scrollTo(0,y)});
- b.querySelectorAll('[data-copy]').forEach(x=>x.addEventListener('click',()=>{const k=x.dataset.copy;copyText(k==='wl'?wlText(cr):STMT[k],b.querySelector(`[data-msg="${k}"]`))}));
+ $('sylPat').addEventListener('change',e=>{ME.sylPat=e.target.value;keep();const y=scrollY;renderSyl();scrollTo(0,y)});
+ b.querySelectorAll('[data-copy]').forEach(x=>x.addEventListener('click',()=>{const k=x.dataset.copy;copyText(k==='wl'?wlText(cr):k==='pat'?patText(pat):STMT[k],b.querySelector(`[data-msg="${k}"]`))}));
 };
 
 /* make-up class log */
@@ -1379,7 +1736,7 @@ const renderMk=()=>{const b=$('mkBody'),L=ME.mk,t=curTerm();
  const sats=(MAKEUP[t.k]||[]).map(D).filter(d=>d>=today);
  b.innerHTML=`<h1 class="tt">Make-up class log</h1><p class="tsum">The handbook requires you to keep records of instructional time lost to your cancellations and how you made it up. Log each one here, then copy or download the record.</p>
  <div class="resultbox"><span class="note">Minutes lost / made up</span><span class="big">${made} / ${lost}</span>${lost>made?`<span class="left warn">${lost-made} minutes still to make up</span>`:L.length?'<span class="left ok">All made up</span>':''}</div>
- <div class="warnbox">${sats.length?`Remaining ${t.n} make-up Saturdays: <b>${sats.map(d=>dFmt(d)).join(' · ')}</b>. `:''}Any other day needs approval from the Senior Associate Dean for Academic Affairs. Remote make-ups are encouraged. <a href="#t-cancellations">The rule</a></div>
+ <div class="warnbox">${sats.length?`Remaining ${t.n} make-up Saturdays${t.k==='s27'?' (reserved for unplanned cancellations)':''}: <b>${sats.map(d=>dFmt(d)).join(' · ')}</b>. `:''}Any other day needs approval from the Senior Associate Dean for Academic Affairs. Remote make-ups are encouraged. <a href="#t-cancellations">The rule</a></div>
  <div class="tool">${L.map((x,i)=>`<div class="course"><div class="top2"><b>${esc(x.c)}</b><span class="left ${x.how==='pending'?'warn':'ok'}">${x.how==='pending'?'Not made up':'Made up'}</span></div>
   <span>Cancelled ${x.d?dFmt(D(x.d)):'(no date)'} · ${+x.min||0} minutes</span>
   <label class="form" style="gap:4px"><span style="font-size:14px;font-weight:700">How it was made up</span><select data-how="${i}">${HOW.map(([k,l])=>`<option value="${k}" ${k===x.how?'selected':''}>${l}</option>`).join('')}</select></label>
@@ -1451,27 +1808,29 @@ const renderDates=()=>{const only=!!ME.onlyMine;const L=upcoming(only);
  icsLink($('icsAll'),L);$('datesBody').querySelectorAll('[data-ics]').forEach(a=>icsLink(a,[L[+a.dataset.ics]]))};
 
 /* tools hub */
-const TOOLS=[['x-term','Term checklist','Syllabus, Canvas, exam survey, ExamSoft and grades, ticked off term by term.'],['x-dates','My deadlines','Countdowns to your grading, exam and syllabus deadlines, with Add to calendar.'],['x-syllabus','Syllabus builder','Every required item, and the four required statements ready to copy.'],['x-makeup','Make-up class log','The record of cancelled classes and make-ups the handbook requires.'],['x-hours','Hours and credit calculator','Workload hours for your syllabus and hours for non-classroom credit.'],['x-funds','Development funds tracker','Your budget, what’s left, the $200 book limit and pending Spend Authorizations.'],['t-calendar','Full calendar','Every 2026–2027 date, with make-up Saturdays.'],['t-directory','Who’s who and where','The Dean’s Office, departments and key contacts.']];
-$('toolTiles').innerHTML=TOOLS.map(([h,t,s])=>`<a class="tile" href="#${h}"><b>${t}</b><span>${s}</span><em>Open ›</em></a>`).join('');
+const TOOLS=[['x-term','Term checklist','Syllabus, Canvas, exam survey, ExamSoft and grades, ticked off term by term.'],['x-dates','My deadlines','Countdowns to your grading, exam and syllabus deadlines, with Add to calendar.'],['x-syllabus','Syllabus builder','Every required element, the required language ready to copy, and your Spring 2027 class dates.'],['x-makeup','Make-up class log','The record of cancelled classes and make-ups the handbook requires.'],['x-hours','Hours and credit calculator','Workload hours for your syllabus and hours for non-classroom credit.'],['x-funds','Development funds tracker','Your budget, what’s left, the $200 book limit and pending Spend Authorizations.'],['t-calendar','Full calendar','Every 2026–2027 date, with make-up Saturdays.'],['t-directory','Who’s who and where','The Dean’s Office, departments and key contacts.']];
+$('toolTiles').innerHTML=TOOLS.map(([h,t])=>itile(h,h,t)).join('');
 
 /* home and me */
 const topicLinks=ids=>ids.filter(id=>TBY[id]).map(id=>`<a href="#t-${id}">${TBY[id].t}${CHEV}</a>`).join('');
-const seasonCard=()=>{const t=curTerm(),p=P()||{};const ex=D(t.ex),due=D(t.due),upd=D(p.upload==='assist'?t.asst:t.up);
- if(today>=ex&&today<=due){const n=daysTo(due),st=ME.chk[t.k]||{};return `<div class="mcard hot"><span class="k">Grading season</span><h3>${t.n} grades are due ${inDays(n)}</h3><span>By midnight on ${dFmt(due)}, through Canvas into Colleague. Check the grading distributions first.${st.gr2?' You’ve marked your grades as submitted.':''}</span><div class="btns"><a class="btn gold" href="#x-term">Term checklist</a><a class="btn ghost" href="#t-grading" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)">Grading rules</a></div></div>`}
- if(p.upload!=='none'&&today<=upd&&daysTo(upd)<=21){const n=daysTo(upd);return `<div class="mcard hot"><span class="k">Exam season</span><h3>${p.upload==='assist'?'Exam file to your assistant':'ExamSoft upload'} due ${inDays(n)}</h3><span>${dFmt(upd)}. ${t.n} exams start ${dFmt(ex)}. Use new questions, give point values and suggested times, and proofread.</span><div class="btns"><a class="btn gold" href="#t-exam-prep">Exam deadlines</a></div></div>`}
+const seasonCard=()=>{const t=curTerm(),p=P()||{};const ex=D(t.ex),due=D(t.due),upd=D(t.up);
+ if(today>=ex&&today<=due){const n=daysTo(due),st=ME.chk[t.k]||{};return `<a class="mcard hot" href="#x-term"><span class="k">Grading season</span><h3>${t.n} grades are due ${inDays(n)}</h3><span class="meta">${st.gr2?'Marked as submitted':`By midnight, ${dFmt(due)}`}</span><span class="go">Term checklist ›</span></a>`}
+ if(p.upload!=='none'&&today<=upd&&daysTo(upd)<=21){const n=daysTo(upd);return `<a class="mcard hot" href="#t-exam-prep"><span class="k">Exam season</span><h3>Exam ready in ExamSoft ${inDays(n)}</h3><span class="meta">${dFmt(upd)}</span><span class="go">Exam deadlines ›</span></a>`}
  return ''};
-const renderHome=()=>{const p=P(),L=upcoming(false).slice(0,3),rod=T[Math.floor(today.getTime()/DAY)%T.length],t=curTerm();let h='<div class="mine">';
+const renderUp=()=>{const L=upcoming(false).slice(0,8);$('upBand').hidden=!L.length;
+ $('homeUp').innerHTML=L.map(x=>{const n=daysTo(x.s),on=x.s<=today,wd=x.s.toLocaleDateString('en-US',{weekday:'short'}),mo=x.s.toLocaleDateString('en-US',{month:'short'});
+  return `<a class="upcard${on?' on':''}${x.mine?' mine':''}" href="#${x.mine?'x-dates':'t-'+(x.topic||'calendar')}"><span class="ud"><small>${on?'Now':wd}</small><b>${on?'●':x.s.getDate()}</b><small>${on?'':mo}</small></span><span class="un">${esc(x.n)}</span><span class="uw">${on?'through '+dFmt(x.e):inDays(n)}</span></a>`}).join('')};
+const renderHome=()=>{renderUp();const p=P(),rod=T[Math.floor(today.getTime()/DAY)%T.length],t=curTerm();let h='<div class="mine">';
  h+=seasonCard();
- h+=p?`<div class="mcard"><span class="k">${esc(label(ROLE,p.role))} · ${t.n}</span><div class="ringrow">${ring(termProg(t.k))}<div><h3>Term checklist</h3><a href="#x-term">Update your checklist</a></div></div></div>`
-  :`<div class="mcard setup"><span class="k">Make it yours</span><h3>See your own deadlines and a checklist for each term</h3><span>Four quick questions. Nothing leaves your device.</span><div class="btns"><a class="btn" href="#setup">Set up in 20 seconds</a></div></div>`;
- h+=`<div class="mcard"><span class="k">Coming up</span><ul class="dl">${L.map(x=>dlRow(x)).join('')}</ul><a href="#x-dates">All deadlines</a></div>`;
- h+=`<div class="mcard"><span class="k">Policy of the day</span><h3>${rod.t}</h3><span>${rod.sum}</span><a href="#t-${rod.id}">Read it</a></div>`;
- if(isAdj())h+=`<div class="mcard"><span class="k">For adjuncts</span><div class="minirows">${topicLinks(['adj-welcome','adj-office','adj-contract','adj-ulwr'])}</div></div>`;
- if(ME.saved.length)h+=`<div class="mcard"><span class="k">Saved</span><div class="minirows">${topicLinks(ME.saved.slice(0,4))}</div></div>`;
- else if(ME.recent.length)h+=`<div class="mcard"><span class="k">Pick up where you left off</span><div class="minirows">${topicLinks(ME.recent.slice(0,3))}</div></div>`;
+ h+=p?`<a class="mcard" href="#x-term"><div class="ringrow">${ring(termProg(t.k))}<div><span class="k">${t.n}</span><h3>Term checklist</h3><span class="go">Update ›</span></div></div></a>`
+  :`<a class="mcard setup" href="#setup"><span class="k">Make it yours</span><h3>Your deadlines and a checklist for each term</h3><span class="go">Set up in 20 seconds ›</span></a>`;
+ h+=`<a class="mcard" href="#t-${rod.id}"><span class="k">Policy of the day</span><h3>${rod.t}</h3><span class="go">Read it ›</span></a>`;
+ if(isAdj())h+=`<div class="mcard flat"><span class="k">For adjuncts</span><div class="minirows">${topicLinks(['adj-welcome','adj-office','adj-ulwr'])}</div></div>`;
+ const pick=ME.saved.length?['Saved',ME.saved.slice(0,4)]:ME.recent.length?['Pick up where you left off',ME.recent.slice(0,3)]:null;
+ if(pick)h+=`<div class="mcard flat"><span class="k">${pick[0]}</span><div class="minirows">${topicLinks(pick[1])}</div></div>`;
  $('homeMine').innerHTML=h+'</div>'};
 const renderMe=()=>{const p=P(),t=curTerm();let h=`<h1 class="tt">Me</h1>`;
- h+=p?`<div class="mine"><div class="mcard"><span class="k">My profile</span><h3>${esc(label(ROLE,p.role))}</h3><span>${esc(label(UPL,p.upload))}${p.ulwr==='y'?' · Supervises ULWR papers':''}${p.nc==='y'?' · Supervises non-classroom credit':''}</span><div class="btns"><a class="btn sm ghost" href="#setup">Edit</a><a class="btn sm ghost" href="#x-dates">My deadlines</a></div></div>
+ h+=p?`<div class="mine"><div class="mcard"><span class="k">My profile</span><h3>${esc(label(ROLE,p.role))}</h3><span>${esc(label(UPL,p.upload))}${p.ulwr==='y'?' · Teaches ULW writing':''}${p.nc==='y'?' · Supervises non-classroom credit':''}</span><div class="btns"><a class="btn sm ghost" href="#setup">Edit</a><a class="btn sm ghost" href="#x-dates">My deadlines</a></div></div>
   <div class="mcard"><span class="k">${t.n} checklist</span><div class="ringrow">${ring(termProg(t.k))}<a class="btn sm" href="#x-term">Open checklist</a></div></div></div>`
   :`<div class="mcard setup"><h3>Set up your profile</h3><span>See the deadlines and checklists that apply to you.</span><div class="btns"><a class="btn" href="#setup">Set up</a></div></div>`;
  h+=`<h2 style="margin-top:26px">Saved topics</h2>${ME.saved.length?`<div class="minirows">${topicLinks(ME.saved)}</div>`:'<p class="note">Tap “Save” on any topic to keep it here.</p>'}`;
@@ -1489,6 +1848,7 @@ const renderMe=()=>{const p=P(),t=curTerm();let h=`<h1 class="tt">Me</h1>`;
  $('resetBtn').addEventListener('click',()=>{$('resetBox').innerHTML=`<div class="confirm" style="margin-top:8px"><span>Erase your profile, checklists, make-up log, funds tracker and saved topics from this device? This can’t be undone.</span><div class="btns"><button type="button" class="btn sm" id="resetYes" style="background:#c0392b;border-color:#c0392b">Erase</button><button type="button" class="btn sm ghost" id="resetNo">Keep my data</button></div></div>`;
   $('resetYes').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}idb('readwrite',o=>o.delete(KEY)).catch(()=>{});ME={};fillME();renderMe()});$('resetNo').addEventListener('click',()=>{$('resetBox').innerHTML=''})})};
 
+document.querySelectorAll('[data-copyfrom]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.copyfrom;copyText($(k).textContent,document.querySelector(`[data-copymsg="${k}"]`))}));
 /* save buttons, recent, swipe */
 document.querySelectorAll('article.topicv').forEach(a=>{const id=a.id.slice(2);const btn=document.createElement('button');btn.type='button';btn.className='savebtn';btn.dataset.save=id;a.querySelector('.tsum').after(btn);
  const paint=()=>{const on=ME.saved.includes(id);btn.setAttribute('aria-pressed',on);btn.innerHTML=STAR+(on?'Saved':'Save')};paint();
@@ -1536,6 +1896,7 @@ route();
 
 }
 </script>
+
 
 
 <div class="installbar" id="installbar" hidden>
@@ -1591,5 +1952,103 @@ addEventListener('online',net);addEventListener('offline',net);net();
 }
 </script>
 
+<script>
+// alerts:start (announcements banner + push opt-in; source handbook/alerts-src)
+{
+// Settings live in announcements.json next to this page, so nothing here needs editing.
+const FEED='announcements.json', KEYD='fh-alerts-dismissed', KEYC='fh-alerts-cache', AUDIENCE='faculty';
+const KEYA=KEYD+'-pushask';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICON={info:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.2v.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+ urgent:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.3v.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let data=ls.get(KEYC,null), dismissed=ls.get(KEYD,[]), lastFetch=0;
+const main=$('views');
+const box=document.createElement('div');box.className='alerts';box.id='alerts';box.hidden=true;box.setAttribute('role','region');box.setAttribute('aria-label','Announcements');
+box.innerHTML='<div class="wrap"></div>';main.parentNode.insertBefore(box,main);
+// Dates: "2027-01-10" or "2027-01-10 17:00". A start date begins at 12:00 AM; an end date with no time lasts all day.
+const parse=(s,end)=>{if(!s)return null;const m=String(s).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/);if(!m)return null;
+ return m[4]!=null?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]):end?new Date(+m[1],m[2]-1,+m[3],23,59,59):new Date(+m[1],m[2]-1,+m[3])};
+const idOf=a=>String(a.id||((a.title||'')+'|'+(a.start||'')+'|'+(a.message||'')).slice(0,200));
+const forMe=a=>{const w=String(a.audience||'all').toLowerCase();return w==='all'||w.split(/[ ,]+/).includes(AUDIENCE)};
+const current=()=>{const now=new Date();return ((data&&Array.isArray(data.announcements))?data.announcements:[]).filter(a=>{if(!a||!(a.title||a.message)||!forMe(a))return false;
+ const s=parse(a.start),e=parse(a.end,true);return (!s||s<=now)&&(!e||now<=e)}).sort((x,y)=>(y.level==='urgent')-(x.level==='urgent')||String(y.start||'').localeCompare(String(x.start||'')))};
+const fmt=s=>{const d=parse(s);return d?d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):''};
+const safeLink=u=>{u=String(u||'').trim();return /^(https?:|mailto:|tel:|#)/i.test(u)?u:''};
+const card=(a,x)=>{const lv=a.level==='urgent'?'urgent':'info',lk=safeLink(a.link),ext=lk&&!lk.startsWith('#');
+ return `<div class="alert ${lv}" data-id="${esc(idOf(a))}">${ICON[lv]}<div><b>${esc(a.title||'Announcement')}</b>${a.message?`<p>${esc(a.message)}</p>`:''}${lk?`<a class="more" href="${esc(lk)}"${ext?' target="_blank" rel="noopener"':''}>${esc(a.linkText||'Learn more')}</a>`:''}${a.start?`<span class="when">Posted ${esc(fmt(a.start))}</span>`:''}</div>${x?`<button type="button" class="x" aria-label="Dismiss: ${esc(a.title||'announcement')}">×</button>`:'<span></span>'}</div>`};
+const askCard=()=>`<div class="alert" id="pushAsk">${ICON.info}<div><b>Get alerts on this device</b><p>Turn on notifications to hear about urgent announcements, even when the app is closed.</p><button type="button" class="btn sm" data-push="on" style="margin-top:8px">Turn on notifications</button></div><button type="button" class="x" data-push="no" aria-label="Not now">×</button></div>`;
+const renderBox=()=>{const live=current().filter(a=>!dismissed.includes(idOf(a))),ask=push.state==='ready'&&!ls.get(KEYA,0);
+ box.firstChild.innerHTML=live.map(a=>card(a,a.dismissible!==false)).join('')+(ask?askCard():'');
+ box.hidden=!live.length&&!ask};
+const render=()=>{renderBox();paintMe(current())};
+box.addEventListener('click',e=>{const pb=e.target.closest('[data-push]');if(pb){ls.set(KEYA,1);if(pb.dataset.push==='on')push.toggle();else renderBox();return}
+ const b=e.target.closest('.x');if(!b)return;const id=b.closest('.alert').dataset.id;if(!dismissed.includes(id))dismissed.push(id);
+ dismissed=dismissed.slice(-200);ls.set(KEYD,dismissed);render()});
+const load=async()=>{if(!navigator.onLine)return;lastFetch=Date.now();try{const r=await fetch(FEED+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&typeof j==='object'){data=j;ls.set(KEYC,j);render();push.setup()}}catch(e){}};
+addEventListener('online',load);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-lastFetch>5*60e3)load();else render()});
+
+// ---- Me tab card: every current announcement (dismissed ones too) and the notifications switch ----
+let meCard=null;
+const paintMe=list=>{const grid=document.querySelector('#v-me .moregrid');if(!grid)return;
+ if(!meCard){meCard=document.createElement('div');meCard.className='card ancard';meCard.id='ancard';grid.prepend(meCard);
+  meCard.addEventListener('click',e=>{if(e.target.closest('#pushBtn'))push.toggle()})}
+ meCard.innerHTML=`<h2>Announcements</h2>${list.length?list.map(a=>card(a,false)).join(''):'<p class="note">No announcements right now. New ones appear at the top of the app.</p>'}<div class="pushrow" id="pushrow"></div>`;push.paint()};
+
+// ---- Push notifications (OneSignal). Off until "pushAppId" is filled in announcements.json. ----
+const push={state:'off',os:null,started:false,
+ base(){return location.pathname.replace(/[^/]*$/,'')},
+ // Both apps can share one OneSignal app on one web address: set "pushWorkerFolder" in
+ // announcements.json to the folder of ONE copy of OneSignalSDKWorker.js (for example
+ // "/Barry-Law-Interactive-Handbook/push/onesignal/") so the browser keeps one subscription.
+ folder(){const f=data&&String(data.pushWorkerFolder||'').trim();return /^\/[^?#]*\/$/.test(f)?f:this.base()+'push/onesignal/'},
+ // Subscribers are tagged student=1 and/or faculty=1, so a send can go to one group.
+ tags(){try{return this.os.User.getTags()||{}}catch(e){return {}}},
+ mine(){const t=this.tags();return typeof this.os.User.getTags!=='function'||String(t[AUDIENCE])==='1'},
+ standalone(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true},
+ ios(){const ua=navigator.userAgent;return /iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)},
+ setup(){const id=data&&String(data.pushAppId||'').trim();if(!id||this.started||!/^[0-9a-f-]{36}$/i.test(id))return this.paint();
+  if(this.ios()&&!this.standalone()){this.state='ios-install';return this.paint()}
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){this.state=this.ios()&&!this.standalone()?'ios-install':'unsupported';return this.paint()}
+  this.started=true;this.state='loading';this.paint();
+  window.OneSignalDeferred=window.OneSignalDeferred||[];
+  OneSignalDeferred.push(async OneSignal=>{try{
+   const dir=this.folder();
+   await OneSignal.init({appId:id,serviceWorkerPath:dir.slice(1)+'OneSignalSDKWorker.js',serviceWorkerParam:{scope:dir},notifyButton:{enable:false},autoResubscribe:true});
+   this.os=OneSignal;
+   OneSignal.User.PushSubscription.addEventListener('change',()=>this.sync());
+   OneSignal.Notifications.addEventListener('permissionChange',()=>this.sync());
+   this.sync()}catch(e){this.state='error';this.paint()}});
+  const s=document.createElement('script');s.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';s.defer=true;s.onerror=()=>{this.started=false;this.state='error';this.paint()};document.head.append(s)},
+ sync(){const O=this.os;if(!O)return;
+  if(!O.Notifications.isPushSupported())this.state='unsupported';
+  else if(typeof Notification!=='undefined'&&Notification.permission==='denied')this.state='blocked';
+  else this.state=O.User.PushSubscription.optedIn&&this.mine()?'on':'ready';
+  this.paint()},
+ async toggle(){const O=this.os;if(!O)return;try{
+  if(this.state==='on'){try{O.User.removeTag(AUDIENCE)}catch(e){}
+   const t=this.tags();if(!['student','faculty'].some(k=>k!==AUDIENCE&&String(t[k])==='1'))await O.User.PushSubscription.optOut()}
+  else{if(!O.Notifications.permission)await O.Notifications.requestPermission();await O.User.PushSubscription.optIn();
+   O.User.addTag(AUDIENCE,'1')}}catch(e){}
+  this.sync()},
+ paint(){renderBox();const row=$('pushrow');if(!row)return;
+  const has=data&&String(data.pushAppId||'').trim();
+  if(!has){row.hidden=true;return}row.hidden=false;
+  const ios=this.ios()&&!this.standalone();
+  const T={loading:['Notifications','Checking…',''],
+   ready:['Turn on notifications','Get urgent announcements on this device, even when the app is closed.','btn'],
+   on:['Turn off notifications','Notifications are on for this device.','btn ghost'],
+   blocked:['','Notifications are blocked for this site. To allow them, change the notification setting for this app in your device or browser settings.',''],
+   unsupported:['',ios?'On iPhone and iPad, notifications work only after you add this app to your Home Screen (iOS 16.4 or later) and open it from there.':'This browser can’t show notifications. The announcements above still appear whenever you open the app.',''],
+   'ios-install':['','On iPhone and iPad, notifications work only after you add this app to your Home Screen (iOS 16.4 or later) and open it from there.',''],
+   error:['','Notifications couldn’t start right now. Check your connection and try again later.',''],off:['','','']}[this.state]||['','',''];
+  row.innerHTML=`<h3 style="margin:0;font-size:18px">Notifications</h3>${T[2]?`<button type="button" id="pushBtn" class="${T[2]} sm" style="margin-top:8px">${T[0]}</button>`:''}<p class="pushst">${T[1]}</p>`}};
+
+render();push.setup();load();
+}
+// alerts:end
+</script>
 </body>
 </html>

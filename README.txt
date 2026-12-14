@@ -7,8 +7,8 @@ What this is
   once, it works with no internet connection.
 
 How to put it online
-  Upload everything in this folder (index.html, manifest.webmanifest, sw.js
-  and the icons folder) to any web address that uses https, keeping the
+  Upload everything in this folder (index.html, manifest.webmanifest, sw.js,
+  announcements.json and the icons, guide and push folders) to any web address that uses https, keeping the
   folder layout as it is. For example, a page on the law school website,
   GitHub Pages or Netlify. Nothing needs to be set up on the server.
   Give it its own folder (for example /faculty-handbook/), separate from the
@@ -32,3 +32,14 @@ Data
   Checklists, the make-up class log and the funds tracker are saved only on
   the device. Nothing is sent anywhere. The Me tab has backup codes for
   moving data to another device.
+
+Announcements (the banner at the top of the app)
+  The app reads announcements.json each time it opens. To post an alert,
+  edit that file and add an entry inside the "announcements" list. See
+  ALERTS-GUIDE.txt for step-by-step instructions. You don't need to change
+  sw.js or index.html for this.
+
+Push notifications (optional, uses a free OneSignal account)
+  Turned off until "pushAppId" in announcements.json is filled in. The file
+  push/onesignal/OneSignalSDKWorker.js must stay at that exact address.
+  See ALERTS-GUIDE.txt.
