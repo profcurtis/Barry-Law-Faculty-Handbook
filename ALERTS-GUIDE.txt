@@ -138,11 +138,13 @@ Who can get push notifications:
     notifications if they use both.
 
 Things to keep as they are:
-  - The student repository's push/onesignal/OneSignalSDKWorker.js. Both
-    apps use that one file (that's what "pushWorkerFolder" points to).
-    Moving or deleting it, or renaming the student repository, stops
-    notifications for everyone.
+  - This app's own push/onesignal/OneSignalSDKWorker.js. Since 2026-12-14
+    the faculty app uses its own copy ("pushWorkerFolder": "" in
+    announcements.json), so faculty notifications come from, and open, the
+    blue faculty app rather than the student app. Both apps still use the
+    same OneSignal App ID; the Faculty segment reaches faculty-app
+    subscribers. Moving or deleting this file, or renaming this
+    repository, stops faculty notifications.
   - If the faculty app is ever moved to a different website (for example
     the law school's), it needs its own OneSignal app with that site's
-    address: in its announcements.json, put the new App ID and change
-    "pushWorkerFolder" to "" so it uses its own copy of the worker file.
+    address: put the new App ID in its announcements.json.
