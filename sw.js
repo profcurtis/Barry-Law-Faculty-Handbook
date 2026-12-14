@@ -1,6 +1,6 @@
 // Barry Law Interactive Faculty Handbook: offline support.
 // When you change index.html, bump VERSION so faculty get the update.
-const VERSION = 'faculty-handbook-2026-27-v7';
+const VERSION = 'faculty-handbook-2026-27-v8';
 // Only this app's own old caches are cleared, so it can share a web address with the student handbook.
 const PREFIX = 'faculty-handbook-';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-64.png'];
