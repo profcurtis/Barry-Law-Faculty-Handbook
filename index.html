@@ -888,15 +888,14 @@ add("teaching","evaluations","Course evaluations","Encourage students to fill th
 <li>The Dean reviews student and peer evaluations with you in the annual review (see <a href="#t-peer">peer evaluations</a>).</li></ul>`,
 q("Course Evaluations","At the end of each semester, students have the opportunity to complete course evaluations for each course they are enrolled in. The Law School uses Anthology Course Evaluation software for the administration of all evaluations. Faculty and Students will receive a notification via email indicating when evaluations will be available to complete. To ensure full participation in this process, faculty should encourage students to complete the anonymous evaluations and provide students with an opportunity to complete the evaluations during class time. All faculty will be provided with access to the evaluation results after the submission, review, and posting of all final course grades."));
 
-add("teaching","bookstore","Ordering textbooks","Submit your textbook adoption in the admin portal when asked and check it before the semester. The bookstore’s Book Adoption form is a separate step.",
+add("teaching","bookstore","Ordering textbooks","Submit your textbook adoption in the admin portal when asked, then check it for accuracy before the semester.",
 `<ul><li><b>Textbook adoption:</b> submit it through the <b>admin portal</b> when requested, and check it for accuracy before the semester starts.</li>
-<li>The bookstore’s <b>Book Adoption form</b> is a separate process: submit it through the link in the bookstore’s first email to you.</li>
-<li>Include: department, course code, section, course name, course material info, <b>ISBN</b>, title, author, publisher and edition.</li>
+<li>The adoption includes: department, course code, section, course name, course material info, <b>ISBN</b>, title, author, publisher and edition.</li>
 <li>Need supplies (calculators, for example)? There’s a separate Course Supply link.</li>
-<li>Submit everything <b>by the bookstore’s deadline</b> so students have the right materials in time.</li>
+<li>Submit everything <b>by the submission deadline</b> so students have the right materials in time.</li>
 <li>Help: <a href="mailto:CampusStore.Barry@BibliU.com">CampusStore.Barry@BibliU.com</a>.</li>
 <li>Want a free review copy of a casebook? Your faculty assistant can contact the publisher (see <a href="#t-admin-support">administrative support</a>).</li></ul>`,
-q("Barry Online Bookstore","Faculty must submit their textbook adoption through the admin portal when requested and check it for accuracy before the semester starts. This is a separate process from the bookstore’s Book Adoption form. Faculty using a textbook must submit their Book Adoption form via the link provided by the bookstore in their initial communication. The form must include the following information: Dept., Course Code, Section Code, Course Name, Course Material info, ISBN number, Title, Author, Publisher, and Edition. If your course requires supplies (e.g., lab goggles, calculators, art materials), there will be a separate Course Supply link provided. Faculty must submit all information by the submission deadline. Your prompt response ensures students have timely access to the correct materials ahead of the new semester.<br>For should contact the bookstore for assistance at CampusStore.Barry@BibliU.com."));
+q("Barry Online Bookstore","Faculty must submit their textbook adoption through the admin portal when requested and check it for accuracy before the semester starts. The adoption must include the following information: Dept., Course Code, Section Code, Course Name, Course Material info, ISBN number, Title, Author, Publisher, and Edition. If your course requires supplies (e.g., lab goggles, calculators, art materials), there will be a separate Course Supply link provided. Faculty must submit all information by the submission deadline. Your prompt response ensures students have timely access to the correct materials ahead of the new semester.<br>Faculty should contact the bookstore for assistance at CampusStore.Barry@BibliU.com."));
 
 /* ---------- EXAMS ---------- */
 add("exams","assessments","Required assessments","Required courses need three assessments: two during the course and a final in ExamSoft.",
@@ -1663,7 +1662,6 @@ const dlRow=x=>{const n=daysTo(x.s),on=x.s<=today;return `<li><span class="dd"><
 const TERMCHK=t=>{const p=P()||{},adj=isAdj();return [
  ['Before classes start',[
   ['adopt','Textbook adoption submitted in the admin portal and checked for accuracy','bookstore'],
-  ['book','Book Adoption form sent to the bookstore','bookstore'],
   ['syl1','Syllabus has every required item and statement','syllabus','x-syllabus'],
   ['syl2',`Syllabus posted on Canvas by ${dFmt(D(t.syl))}`,'syllabus'],
     ['oh',adj?'Times I’m available before and after class set':'Class times and 8 office hours posted','office-hours'],
